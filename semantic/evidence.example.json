@@ -1,0 +1,14 @@
+[
+  {
+    "source": ["Outcome", "outcome:filter-products"],
+    "relation": "SPECIFIED_BY",
+    "target": ["Specification", "spec:filter"],
+    "component": "component:default/demo",
+    "trace": "change-45",
+    "citation": "backlog/45",
+    "owner": "Product Owner",
+    "confidence": 1,
+    "valid_from": "2026-06-08T09:00:00Z",
+    "known_at": "2026-06-08T09:05:00Z"
+  }
+]

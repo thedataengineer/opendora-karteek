@@ -115,6 +115,41 @@ citation labels are visible to authorized dashboard readers. Use opaque
 references suitable for that audience. Never include secrets or raw incident
 details. Exports retain aliases and refresh times for archive replay.
 
+## Audit expected work
+
+A delivery feed holds only complete release paths, so counting its rows hides
+missing work. List what you expected to find in an inventory and audit that.
+
+```sh
+python3 semantic/traceability.py --inventory semantic/inventory.example.json \
+  --feed semantic/delivery.example.json --evidence semantic/evidence.example.json \
+  --as-of 2026-06-12T09:11:00Z
+```
+
+The synthetic [inventory](inventory.example.json) has four items. Two are
+complete, one lacks design evidence and one is unlinked, giving 2/4. Add
+`--json` for machine-readable output.
+
+| Ontology | First missing relationship | Reviewer |
+| --- | --- | --- |
+| Functional | Outcome `SPECIFIED_BY` Specification | Product Owner |
+| Design | Specification `DESIGNED_AS` Page | UX designer |
+| Architecture | Page `SERVED_BY` Service | Architect |
+| Code | Service `IMPLEMENTED_BY` Module | Engineering representative |
+
+Each item counts once, at its first missing relationship. Every hop must share
+the component and trace and be valid and known at the cutoff. Deployment
+belongs to none of the four ontologies and is reported separately. Incident
+and impact links are optional.
+
+Record partial traces in the [evidence file](evidence.example.json), one typed
+hop per entry with a component and trace. An item can name a `sprint` and
+`request` and take its specification from a [release mapping](follow_up.example.json)
+supplied with `--releases`. Without an inventory, coverage is unknown and only
+observed paths are counted. A source that fails validation is rejected whole:
+the audit reports invalid input, exits with status 1 and withholds coverage.
+Details of the rejection go to standard error because they can name other records.
+
 ## Read a live SKG projection
 
 The connector uses the [Neo4j Query API](https://neo4j.com/docs/query-api/current/query/).

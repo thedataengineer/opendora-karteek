@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "entity_ref": "component:default/demo",
+  "citation": "backlog/approved-2026-06",
+  "items": [
+    {"id": "item-1", "outcome": "outcome:find-products", "spec": "spec:search"},
+    {"id": "item-2", "outcome": "outcome:compare-products", "spec": "spec:compare"},
+    {"id": "item-3", "outcome": "outcome:filter-products", "spec": "spec:filter"},
+    {"id": "item-4"}
+  ]
+}
