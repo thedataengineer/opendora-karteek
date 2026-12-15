@@ -8,14 +8,14 @@ on:
     paths:
       - "devlake-go/**"
       - ".github/workflows/pr-go-api.yaml"
-      - "./.github/workflows/test/test-go-api.yaml"
+      - ".github/workflows/test-go-api.yaml"
   pull_request:
     branches:
       - main
     paths:
       - "devlake-go/**"
       - ".github/workflows/pr-go-api.yaml"
-      - "./.github/workflows/test/test-go-api.yaml"
+      - ".github/workflows/test-go-api.yaml"
 
 jobs:
   test:

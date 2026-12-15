@@ -9,6 +9,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_DATABASE: fixture
+          MARIADB_RANDOM_ROOT_PASSWORD: "1"
+          MARIADB_USER: fixture
+          MARIADB_PASSWORD: fixture
+        ports:
+          - 3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+
     defaults:
       run:
         working-directory: devlake-go
@@ -40,4 +54,6 @@ jobs:
         run: go build -v ./...
 
       - name: Test
+        env:
+          OPENDORA_TEST_DSN: fixture:fixture@tcp(127.0.0.1:${{ job.services.mariadb.ports['3306'] }})/fixture
         run: go test -v ./...
