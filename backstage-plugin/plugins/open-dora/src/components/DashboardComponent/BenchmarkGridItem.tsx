@@ -15,7 +15,11 @@ export const BenchmarkGridItem = ({ type }: { type: string }) => {
     <HighlightTextBoxComponent
       title=""
       text=""
-      highlight={`${benchmarkValue} 
+      highlight={`${benchmarkValue ?? ''}${
+        type === 'cfr' && benchmarkValue && !benchmarkValue.endsWith('%')
+          ? '%'
+          : ''
+      }
         ${t(
           `software_delivery_performance_metrics.overall_labels.${benchmarkKey}`,
         )}`}

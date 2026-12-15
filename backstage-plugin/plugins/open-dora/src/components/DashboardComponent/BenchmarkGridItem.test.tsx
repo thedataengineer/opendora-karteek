@@ -7,6 +7,7 @@ import {
 } from '../../../testing/component-test-utils';
 import { benchmarkUrl } from '../../../testing/mswHandlers';
 import '../../i18n';
+import { MetricContext } from '../../services/MetricContext';
 import { server } from '../../setupTests';
 import { BenchmarkGridItem } from './BenchmarkGridItem';
 
@@ -20,6 +21,33 @@ describe('BenchmarkGridItem', () => {
 
     expect(queryByText('On-demand', { exact: false })).not.toBeNull();
   });
+
+  it.each(['50.0', '50.0%'])(
+    'scopes the CFR benchmark to the component and renders %s once',
+    async value => {
+      server.use(
+        rest.get(benchmarkUrl, (req, res, ctx) => {
+          return res(
+            ctx.json({
+              key:
+                req.url.searchParams.get('project') === 'app_one'
+                  ? 'low'
+                  : 'high',
+              value,
+            }),
+          );
+        }),
+      );
+      const view = await renderComponentWithApis(
+        <MetricContext.Provider
+          value={{ aggregation: 'weekly', project: 'app_one' }}
+        >
+          <BenchmarkGridItem type="cfr" />
+        </MetricContext.Provider>,
+      );
+      expect(await view.findByText('50.0% (low)')).toBeInTheDocument();
+    },
+  );
 
   it('should show loading indicator when waiting on the benchmark to return', async () => {
     delayRequest({ key: 'week-elite', value: '3' }, benchmarkUrl);
