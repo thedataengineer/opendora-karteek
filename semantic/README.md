@@ -1,5 +1,7 @@
 # Semantic Engineering for OpenDORA
 
+See the [Claude Code story backlog](../docs/claude-stories/README.md) for upstream fixes, fork enhancements and a one-component pilot.
+
 This repository applies [Accion Labs’ Semantic Engineering methodology](https://semantic-engineering.ai/)
 to the four DORA metrics. Each metric ID connects a business definition to
 the chart or charts that display it, the API calls they make, and the code
