@@ -27,6 +27,10 @@ DevLake queries and tests. Run `python3 semantic/graph.py impact mltc` to trace
 lead time for changes, or `python3 semantic/graph.py check` to check the mappings.
 See the [metric model and review workflow](semantic/README.md).
 
+[Trace a metric or incident through the SKG](semantic/SKG.md) or
+[configure the Backstage panel](backstage-plugin/plugins/open-dora/README.md#semantic-engineering)
+for productivity, secure coding and AI-DLC reviews.
+
 ### Spec Sprint measurement
 
 Measure **specs accepted by implementation per 40 team person-hours**.
