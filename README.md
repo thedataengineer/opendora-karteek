@@ -20,6 +20,21 @@ The key [4 DORA metrics](https://dora.dev/guides/dora-metrics-four-keys/) are:
 
 Today, DORA metrics are widely accepted as a framework to determine stability and velocity of software teams. They provide a benchmark for determining the maturity of software teams, helping set a path towards high performance.
 
+## Semantic Engineering
+
+OpenDORA maps each DORA metric to its dashboard, HTTP contract, Go service,
+DevLake queries and tests. Run `python3 semantic/graph.py impact mltc` to trace
+lead time for changes, or `python3 semantic/graph.py check` to check the mappings.
+See the [metric model and review workflow](semantic/README.md).
+
+### Spec Sprint measurement
+
+Measure **specs accepted by implementation per 40 team person-hours**.
+Track rework, readiness, handoff time and returns alongside that rate. Run
+`python3 semantic/spec_sprint.py semantic/spec_sprint.example.json` for a demo.
+See [recording and reporting Spec Sprints](semantic/sprints/README.md) for the
+input format and GitHub Actions summary.
+
 ## How does it work?
 
 OpenDORA has largely a pluggable architecture, with some opinionated tooling choices that we can talk about at length. Ingestor scripts running on schedule fetch data from external tools (Gitlab, Jira, etc) and push them to DevLake. The `devlake-go` API exposes this data and provides endpoints to retrieve it from DevLake. The `backstage-plugin` utilizes this API and renders the results on the Backstage frontend. This is a React plugin based on Material UI.

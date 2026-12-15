@@ -1,5 +1,13 @@
 # Contribution guidelines
 
+## Changes to DORA metrics
+
+Before changing a metric, run `python3 semantic/graph.py impact <metric>` and
+review the affected layers. Update [the model](semantic/metrics.json) alongside
+changes to definitions, identifiers, sources or benchmark availability.
+Include the affected metrics, tests and any unresolved differences in the PR.
+Follow the [Semantic Engineering workflow](semantic/README.md) before merging.
+
 ## Code style
 
 - You should make sure your code matches the formatting and linting rules before committing it.
