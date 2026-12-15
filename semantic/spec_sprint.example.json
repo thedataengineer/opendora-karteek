@@ -3,6 +3,8 @@
   "sprint": "SS-12",
   "start": "2026-06-01T09:00:00Z",
   "end": "2026-06-03T09:00:00Z",
+  "person_hours": 20,
+  "rework_hours": 4,
   "items": [
     {
       "id": "CR-1",
@@ -10,7 +12,8 @@
       "spec": "docs/CR-1.md",
       "impact_report": "reports/CR-1.md",
       "approvals": {"functional": "PO", "design": "UX", "architecture": "Architect", "code": "Lead"},
-      "handoff": "2026-06-01T15:00:00Z"
+      "handoff": "2026-06-01T15:00:00Z",
+      "accepted": "2026-06-03T11:00:00Z"
     },
     {
       "id": "CR-2",
