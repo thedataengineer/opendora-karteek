@@ -1,0 +1,124 @@
+{
+  "project": "demo",
+  "entity_ref": "component:default/demo",
+  "recorded_at": "2026-06-13T09:00:00Z",
+  "sprint": "SS-33",
+  "start": "2026-06-08T09:00:00Z",
+  "end": "2026-06-10T09:00:00Z",
+  "person_hours": 100,
+  "rework_hours": 25,
+  "items": [
+    {
+      "id": "SS-33-R1",
+      "selected": "2026-06-08T10:00:00Z",
+      "spec": "docs/SS-33-R1.md",
+      "impact_report": "reports/SS-33-R1.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-09T10:00:00Z",
+      "accepted": "2026-06-10T09:00:00Z"
+    },
+    {
+      "id": "SS-33-R2",
+      "selected": "2026-06-08T10:00:00Z",
+      "spec": "docs/SS-33-R2.md",
+      "impact_report": "reports/SS-33-R2.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-09T10:00:00Z",
+      "accepted": "2026-06-10T09:00:00Z"
+    },
+    {
+      "id": "SS-33-R3",
+      "selected": "2026-06-08T10:00:00Z",
+      "spec": "docs/SS-33-R3.md",
+      "impact_report": "reports/SS-33-R3.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-09T10:00:00Z",
+      "accepted": "2026-06-10T09:00:00Z"
+    },
+    {
+      "id": "SS-33-R4",
+      "selected": "2026-06-08T10:00:00Z",
+      "spec": "docs/SS-33-R4.md",
+      "impact_report": "reports/SS-33-R4.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-09T10:00:00Z",
+      "accepted": "2026-06-10T09:00:00Z"
+    },
+    {
+      "id": "SS-33-R5",
+      "selected": "2026-06-08T10:00:00Z",
+      "spec": "docs/SS-33-R5.md",
+      "impact_report": "reports/SS-33-R5.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-09T10:00:00Z",
+      "accepted": "2026-06-10T09:00:00Z"
+    },
+    {
+      "id": "SS-33-R6",
+      "selected": "2026-06-08T10:00:00Z",
+      "spec": "docs/SS-33-R6.md",
+      "impact_report": "reports/SS-33-R6.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-09T10:00:00Z",
+      "accepted": "2026-06-10T09:00:00Z"
+    },
+    {
+      "id": "SS-33-R7",
+      "selected": "2026-06-08T10:00:00Z",
+      "spec": "docs/SS-33-R7.md",
+      "impact_report": "reports/SS-33-R7.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-09T10:00:00Z",
+      "returned": "2026-06-10T09:00:00Z"
+    },
+    {
+      "id": "SS-33-R8",
+      "selected": "2026-06-08T10:00:00Z",
+      "spec": "docs/SS-33-R8.md",
+      "impact_report": "reports/SS-33-R8.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-09T10:00:00Z",
+      "returned": "2026-06-10T09:00:00Z"
+    }
+  ]
+}

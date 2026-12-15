@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "entity_ref": "component:default/demo",
+  "project": "demo",
+  "links": [
+    {
+      "sprint": "SS-31",
+      "request": "SS-31-R1",
+      "spec": "spec:SS-31-R1",
+      "trace": "trace-SS-31-R1",
+      "citation": "tracker/SS-31-R1",
+      "observed_at": "2026-05-08T10:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-31-R1",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-05-08T09:00:00Z",
+        "citation": "pipeline/SS-31-R1",
+        "known_at": "2026-05-08T09:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-31",
+      "request": "SS-31-R2",
+      "spec": "spec:SS-31-R2",
+      "trace": "trace-SS-31-R2",
+      "citation": "tracker/SS-31-R2",
+      "observed_at": "2026-05-09T10:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-31-R2",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-05-09T09:00:00Z",
+        "citation": "pipeline/SS-31-R2",
+        "known_at": "2026-05-09T09:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-32",
+      "request": "SS-32-R1",
+      "spec": "spec:SS-32-R1",
+      "trace": "trace-SS-32-R1",
+      "citation": "tracker/SS-32-R1",
+      "observed_at": "2026-05-14T10:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-32-R1",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-05-14T09:00:00Z",
+        "citation": "pipeline/SS-32-R1",
+        "known_at": "2026-05-14T09:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-32",
+      "request": "SS-32-R2",
+      "spec": "spec:SS-32-R2",
+      "trace": "trace-SS-32-R2",
+      "citation": "tracker/SS-32-R2",
+      "observed_at": "2026-05-17T10:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-32-R2",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-05-17T09:00:00Z",
+        "citation": "pipeline/SS-32-R2",
+        "known_at": "2026-05-17T09:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-32",
+      "request": "SS-32-R3",
+      "spec": "spec:SS-32-R3",
+      "trace": "trace-SS-32-R3",
+      "citation": "tracker/SS-32-R3",
+      "observed_at": "2026-05-30T02:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-32-R3",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-05-30T01:00:00Z",
+        "citation": "pipeline/SS-32-R3",
+        "known_at": "2026-05-30T01:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R1",
+      "spec": "spec:SS-33-R1",
+      "trace": "trace-SS-33-R1",
+      "citation": "tracker/SS-33-R1",
+      "observed_at": "2026-06-11T10:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-33-R1",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-06-11T09:00:00Z",
+        "citation": "pipeline/SS-33-R1",
+        "known_at": "2026-06-11T09:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R2",
+      "spec": "spec:SS-33-R2",
+      "trace": "trace-SS-33-R2",
+      "citation": "tracker/SS-33-R2",
+      "observed_at": "2026-06-11T22:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-33-R2",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-06-11T21:00:00Z",
+        "citation": "pipeline/SS-33-R2",
+        "known_at": "2026-06-11T21:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R3",
+      "spec": "spec:SS-33-R3",
+      "trace": "trace-SS-33-R3",
+      "citation": "tracker/SS-33-R3",
+      "observed_at": "2026-06-12T22:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-33-R3",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-06-12T21:00:00Z",
+        "citation": "pipeline/SS-33-R3",
+        "known_at": "2026-06-12T21:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R4",
+      "spec": "spec:SS-33-R4",
+      "trace": "trace-SS-33-R4",
+      "citation": "tracker/SS-33-R4",
+      "observed_at": "2026-06-25T10:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-33-R4",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-06-25T09:00:00Z",
+        "citation": "pipeline/SS-33-R4",
+        "known_at": "2026-06-25T09:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R5",
+      "spec": "spec:SS-33-R5",
+      "trace": "trace-SS-33-R5",
+      "citation": "tracker/SS-33-R5",
+      "observed_at": "2026-06-27T02:00:00Z",
+      "deployment": {
+        "id": "deployment:SS-33-R5",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-06-27T01:00:00Z",
+        "citation": "pipeline/SS-33-R5",
+        "known_at": "2026-06-27T01:05:00Z"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "sprint": "SS-31",
+      "request": "SS-31-R1",
+      "complete_through": "2026-05-26T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-05-26T09:00:00Z"
+    },
+    {
+      "sprint": "SS-31",
+      "request": "SS-31-R2",
+      "complete_through": "2026-05-26T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-05-26T09:00:00Z"
+    },
+    {
+      "sprint": "SS-32",
+      "request": "SS-32-R1",
+      "complete_through": "2026-06-02T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-02T09:00:00Z"
+    },
+    {
+      "sprint": "SS-32",
+      "request": "SS-32-R2",
+      "complete_through": "2026-06-02T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-02T09:00:00Z"
+    },
+    {
+      "sprint": "SS-32",
+      "request": "SS-32-R3",
+      "complete_through": "2026-06-02T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-02T09:00:00Z"
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R1",
+      "complete_through": "2026-06-30T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-30T09:00:00Z"
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R2",
+      "complete_through": "2026-06-30T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-30T09:00:00Z"
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R3",
+      "complete_through": "2026-06-30T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-30T09:00:00Z"
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R4",
+      "complete_through": "2026-06-30T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-30T09:00:00Z"
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R5",
+      "complete_through": "2026-06-30T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-30T09:00:00Z"
+    },
+    {
+      "sprint": "SS-33",
+      "request": "SS-33-R6",
+      "complete_through": "2026-06-30T09:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-06-30T09:00:00Z"
+    }
+  ]
+}

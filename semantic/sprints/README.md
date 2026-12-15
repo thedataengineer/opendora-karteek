@@ -82,6 +82,44 @@ with `--follow-up-days`. Facts learned after the cutoff are ignored, a return
 cancels the attempt, and conflicting traces stop the report. Reports publish
 the counts and never the mapping.
 
+## Compare two cohorts
+
+Use `compare.py` to set a baseline period against a later one for the same team
+and component. The [synthetic example](../comparison.example/comparison.json)
+shows productivity rising from 2 to 2.4 while rework rises from 10% to 25%.
+
+```sh
+E=semantic/comparison.example
+python3 semantic/compare.py $E/comparison.json $E/ss-31.json $E/ss-32.json \
+  $E/ss-33.json --releases $E/releases.json
+```
+
+- **Cohorts.** Give each a period, its sprints and its work mix. The periods
+  cannot overlap. Every supplied sprint inside a period must be listed, and the
+  work mix must count every selected request. A request accepted twice stops
+  the comparison.
+- **Pooling.** Rates divide totals: accepted requests by hours, rework by hours
+  and returns by handoffs. Elapsed time is the median of all confirmed
+  requests. Sprint medians and percentages are never averaged.
+- **Gaps.** A pending decision or missing hours blanks the affected rate and its
+  change. A delivery share with unknown requests is a lower bound, so its
+  change is withheld. Shares change in percentage points. A zero baseline has
+  no relative change.
+- **Comparability.** The report flags pending decisions, an incomplete follow-up
+  window and work mix shares that differ by more than 20 percentage points.
+  That tolerance is a local default. The values stay visible with the reasons.
+- **DORA indicators.** Optional `operations` values describe the whole period.
+  Copy them from the dashboard with a sample count and source. They are not
+  tied to the cohort's requests.
+- **Business outcomes.** The business owner supplies an ID, unit, direction,
+  evidence reference and one observation per cohort. Without evidence the
+  outcome is unknown. Incident descriptions from the delivery feed are not
+  business KPIs and are not used here.
+
+The report contains no composite score, individual ranking, savings estimate or
+causal claim. Add `--backstage-dir` to publish it with the sprint report, or
+pass `--comparison` to `skg.py publish` to include delivery paths as well.
+
 ## Run a report
 
 From the repository root, try the synthetic example first.

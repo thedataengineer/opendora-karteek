@@ -108,6 +108,15 @@ The [ECL catalog](../../../semantic/SKG.md) describes the source paths in the
 failed checks panel. These pointers identify records for authorized reviewers.
 The report omits reviewer names, raw evidence references and request IDs.
 
+The panel also shows these sections when the report contains them. Older
+reports still render.
+
+| Section                             | Source                                                                                          |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Production follow-up                | [Release mapping](../../../semantic/sprints/README.md#follow-accepted-requests-into-production) |
+| Lifecycle phases and review actions | [Review guidance](../../../semantic/sprints/README.md#work-through-a-review)                    |
+| Cohort comparison                   | [Comparison file](../../../semantic/sprints/README.md#compare-two-cohorts)                      |
+
 ### Business impact explorer
 
 Use the [delivery publisher](../../../semantic/SKG.md#trace-a-delivery) to

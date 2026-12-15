@@ -1,0 +1,40 @@
+{
+  "project": "demo",
+  "entity_ref": "component:default/demo",
+  "recorded_at": "2026-05-09T09:00:00Z",
+  "sprint": "SS-31",
+  "start": "2026-05-04T09:00:00Z",
+  "end": "2026-05-06T09:00:00Z",
+  "person_hours": 10,
+  "rework_hours": 1,
+  "items": [
+    {
+      "id": "SS-31-R1",
+      "selected": "2026-05-04T10:00:00Z",
+      "spec": "docs/SS-31-R1.md",
+      "impact_report": "reports/SS-31-R1.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-05-05T10:00:00Z",
+      "accepted": "2026-05-06T09:00:00Z"
+    },
+    {
+      "id": "SS-31-R2",
+      "selected": "2026-05-04T10:00:00Z",
+      "spec": "docs/SS-31-R2.md",
+      "impact_report": "reports/SS-31-R2.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-05-05T10:00:00Z",
+      "accepted": "2026-05-06T09:00:00Z"
+    }
+  ]
+}

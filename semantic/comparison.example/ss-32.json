@@ -1,0 +1,68 @@
+{
+  "project": "demo",
+  "entity_ref": "component:default/demo",
+  "recorded_at": "2026-05-16T09:00:00Z",
+  "sprint": "SS-32",
+  "start": "2026-05-11T09:00:00Z",
+  "end": "2026-05-13T09:00:00Z",
+  "person_hours": 90,
+  "rework_hours": 9,
+  "items": [
+    {
+      "id": "SS-32-R1",
+      "selected": "2026-05-11T10:00:00Z",
+      "spec": "docs/SS-32-R1.md",
+      "impact_report": "reports/SS-32-R1.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-05-12T10:00:00Z",
+      "accepted": "2026-05-13T09:00:00Z"
+    },
+    {
+      "id": "SS-32-R2",
+      "selected": "2026-05-11T10:00:00Z",
+      "spec": "docs/SS-32-R2.md",
+      "impact_report": "reports/SS-32-R2.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-05-12T10:00:00Z",
+      "accepted": "2026-05-13T09:00:00Z"
+    },
+    {
+      "id": "SS-32-R3",
+      "selected": "2026-05-11T10:00:00Z",
+      "spec": "docs/SS-32-R3.md",
+      "impact_report": "reports/SS-32-R3.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-05-12T10:00:00Z",
+      "accepted": "2026-05-13T09:00:00Z"
+    },
+    {
+      "id": "SS-32-R4",
+      "selected": "2026-05-11T10:00:00Z",
+      "spec": "docs/SS-32-R4.md",
+      "impact_report": "reports/SS-32-R4.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-05-12T10:00:00Z",
+      "returned": "2026-05-13T09:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "entity_ref": "component:default/demo",
+  "team": "demo-team",
+  "cutoff": "2026-07-06T00:00:00Z",
+  "follow_up_days": 14,
+  "baseline": {
+    "start": "2026-05-01T00:00:00Z",
+    "end": "2026-05-31T00:00:00Z",
+    "sprints": [
+      "SS-31",
+      "SS-32"
+    ],
+    "work_mix": {
+      "feature": 4,
+      "defect": 2
+    },
+    "operations": {
+      "df": {
+        "value": 2,
+        "unit": "deployments per week",
+        "sample": 10,
+        "citation": "dashboard/may"
+      },
+      "cfr": {
+        "value": 0.1,
+        "unit": "fraction",
+        "sample": 10,
+        "citation": "dashboard/may"
+      }
+    }
+  },
+  "comparison": {
+    "start": "2026-06-01T00:00:00Z",
+    "end": "2026-06-15T00:00:00Z",
+    "sprints": [
+      "SS-33"
+    ],
+    "work_mix": {
+      "feature": 5,
+      "defect": 3
+    },
+    "operations": {
+      "df": {
+        "value": 3,
+        "unit": "deployments per week",
+        "sample": 15,
+        "citation": "dashboard/june"
+      },
+      "cfr": {
+        "value": 0.2,
+        "unit": "fraction",
+        "sample": 15,
+        "citation": "dashboard/june"
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "id": "search-success",
+      "unit": "percent of sessions",
+      "direction": "increase",
+      "evidence": "analytics/search-success",
+      "baseline": {
+        "value": 62,
+        "start": "2026-05-18T00:00:00Z",
+        "end": "2026-06-01T00:00:00Z",
+        "observed_at": "2026-06-02T00:00:00Z"
+      },
+      "comparison": {
+        "value": 64.5,
+        "start": "2026-06-15T00:00:00Z",
+        "end": "2026-06-29T00:00:00Z",
+        "observed_at": "2026-06-30T00:00:00Z"
+      }
+    },
+    {
+      "id": "support-contacts",
+      "unit": "contacts per week",
+      "direction": "decrease",
+      "evidence": null,
+      "baseline": null,
+      "comparison": null
+    }
+  ]
+}

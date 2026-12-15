@@ -1,0 +1,1432 @@
+{
+  "version": 1,
+  "project": "demo",
+  "sprints": [
+    {
+      "sprint": "SS-33",
+      "start": "2026-06-08T09:00:00+00:00",
+      "end": "2026-06-10T09:00:00+00:00",
+      "accepted_per_40h": 2.4,
+      "accepted": 6,
+      "pending": 0,
+      "person_hours": 100,
+      "rework_pct": 25.0,
+      "ready": 8,
+      "selected": 8,
+      "returned": 2,
+      "alignment": [
+        {
+          "name": "OWASP Top 10 (2025)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 10,
+            "na": 0
+          },
+          "applicable": 10,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "A01",
+              "description": "Verify server-side authorization for each resource and tenant.",
+              "status": "missing"
+            },
+            {
+              "id": "A02",
+              "description": "Review production defaults, debug settings and exposed services.",
+              "status": "missing"
+            },
+            {
+              "id": "A03",
+              "description": "Verify dependency provenance and review vulnerability scan results.",
+              "status": "missing"
+            },
+            {
+              "id": "A04",
+              "description": "Check protection of sensitive data in transit and at rest.",
+              "status": "missing"
+            },
+            {
+              "id": "A05",
+              "description": "Verify parameterized queries and context-specific output encoding.",
+              "status": "missing"
+            },
+            {
+              "id": "A06",
+              "description": "Review threat models and security requirements for changed flows.",
+              "status": "missing"
+            },
+            {
+              "id": "A07",
+              "description": "Test authentication and session expiration policies.",
+              "status": "missing"
+            },
+            {
+              "id": "A08",
+              "description": "Verify build and update integrity before deployment.",
+              "status": "missing"
+            },
+            {
+              "id": "A09",
+              "description": "Test security event logging and alert delivery without leaking secrets.",
+              "status": "missing"
+            },
+            {
+              "id": "A10",
+              "description": "Verify failures preserve access restrictions and avoid sensitive error detail.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "A01",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Test results showing cross-tenant and cross-role requests are denied on the server.",
+              "scope": "Each resource and route the sprint adds or changes.",
+              "exclusion": "No changed route, query or job reads or writes protected data."
+            },
+            {
+              "id": "A02",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A reviewed production configuration diff with debug settings off and exposed ports listed.",
+              "scope": "Production settings and infrastructure in the sprint.",
+              "exclusion": "No configuration, image or infrastructure change ships."
+            },
+            {
+              "id": "A03",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "The lockfile diff, the source of each new package and a reviewer's decision on every open scan finding. A scan with no reviewer decision is not enough.",
+              "scope": "Direct and transitive dependencies, base images and build plugins changed in the sprint.",
+              "exclusion": "No dependency, image or build tool changed and the last review still covers the shipped lockfile."
+            },
+            {
+              "id": "A04",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A data flow note naming sensitive fields, with transport and storage encryption test results.",
+              "scope": "Sensitive data the change stores or sends.",
+              "exclusion": "The reviewer confirms that no sensitive data is stored or sent."
+            },
+            {
+              "id": "A05",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Tests that pass hostile input through each new query, command and rendered field.",
+              "scope": "Input that reaches a query, shell, template or page.",
+              "exclusion": "No changed code accepts external input."
+            },
+            {
+              "id": "A06",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A threat model update with its accepted risks and linked security requirements.",
+              "scope": "New or changed user and data flows.",
+              "exclusion": "No flow, trust boundary or asset changed."
+            },
+            {
+              "id": "A07",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Test results for sign-in, session expiry, sign-out and failed attempts.",
+              "scope": "Authentication and session code or settings.",
+              "exclusion": "Authentication is unchanged and supplied by a separately reviewed service."
+            },
+            {
+              "id": "A08",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Build provenance showing that the deployed artifact matches the reviewed commit.",
+              "scope": "The build, signing and update path.",
+              "exclusion": "Nothing from the sprint is built or deployed."
+            },
+            {
+              "id": "A09",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A test alert traced to its recipient and a log sample with no secrets in it.",
+              "scope": "Security events the change creates or affects.",
+              "exclusion": "The change adds no security event and leaves logging unchanged."
+            },
+            {
+              "id": "A10",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Tests that force errors and timeouts and show that access stays denied and messages stay generic.",
+              "scope": "Failure paths in changed code.",
+              "exclusion": "No executable code changed."
+            }
+          ],
+          "verified_decisions": 0
+        },
+        {
+          "name": "MITRE ATLAS (selected mitigations)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 5,
+            "na": 0
+          },
+          "applicable": 5,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "AML.M0004",
+              "description": "Verify limits on AI model requests.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0005",
+              "description": "Review permissions on stored models and datasets.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0019",
+              "description": "Verify production access restrictions for model endpoints and data.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0020",
+              "description": "Review test evidence for generative AI input and output safeguards.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0028",
+              "description": "Check that each agent can use only the tools required by its role.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "AML.M0004",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "Configured request limits and a test showing that excess calls are refused.",
+              "scope": "Each model endpoint the project calls or serves.",
+              "exclusion": "The reviewer confirms that the project has no model endpoint."
+            },
+            {
+              "id": "AML.M0005",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "An access list for stored models and datasets with its review date.",
+              "scope": "Model files, training data, embeddings and prompts at rest.",
+              "exclusion": "The reviewer confirms that no model or dataset is stored."
+            },
+            {
+              "id": "AML.M0019",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "The production access policy and a test of a denied identity.",
+              "scope": "Production model endpoints and their data.",
+              "exclusion": "The reviewer confirms that no model runs in production."
+            },
+            {
+              "id": "AML.M0020",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "Test results for prompt injection, unsafe output and data disclosure.",
+              "scope": "Generative AI inputs and outputs.",
+              "exclusion": "The reviewer confirms that the project has no generative AI feature."
+            },
+            {
+              "id": "AML.M0028",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "The tool allowlist for each agent role with a test showing that an unlisted tool call is refused.",
+              "scope": "Every agent, its credentials and its tools, including coding agents with write access.",
+              "exclusion": "The reviewer confirms that no agent acts for the project."
+            }
+          ],
+          "verified_decisions": 0
+        },
+        {
+          "name": "AI-DLC (local practices)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 6,
+            "na": 0
+          },
+          "applicable": 6,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "INC-1",
+              "description": "Inception \u00b7 Confirm a human approved requirements and acceptance criteria.",
+              "status": "missing"
+            },
+            {
+              "id": "INC-2",
+              "description": "Inception \u00b7 Review the impact analysis, security risks and plan.",
+              "status": "missing"
+            },
+            {
+              "id": "CON-1",
+              "description": "Construction \u00b7 Link reviewed code changes to approved requirements.",
+              "status": "missing"
+            },
+            {
+              "id": "CON-2",
+              "description": "Construction \u00b7 Record build, functional and security test results.",
+              "status": "missing"
+            },
+            {
+              "id": "OPS-1",
+              "description": "Operations \u00b7 Review release approval and rollback readiness.",
+              "status": "missing"
+            },
+            {
+              "id": "OPS-2",
+              "description": "Operations \u00b7 Verify monitoring and follow-up on operational feedback.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "INC-1",
+              "status": "missing",
+              "role": "Product Owner",
+              "artifact": "The dated approval of the requirements and acceptance criteria.",
+              "scope": "Every request selected for the sprint.",
+              "exclusion": "No requirement entered the sprint."
+            },
+            {
+              "id": "INC-2",
+              "status": "missing",
+              "role": "Architect",
+              "artifact": "The reviewed impact report, security risks and plan.",
+              "scope": "Every change planned in the sprint.",
+              "exclusion": "No change was planned."
+            },
+            {
+              "id": "CON-1",
+              "status": "missing",
+              "role": "Engineering representative",
+              "artifact": "Merged reviews linked to the approved request IDs.",
+              "scope": "Code produced for the sprint.",
+              "exclusion": "No code was produced."
+            },
+            {
+              "id": "CON-2",
+              "status": "missing",
+              "role": "Engineering representative",
+              "artifact": "Build, functional and security test results for the released commit.",
+              "scope": "The commit proposed for release.",
+              "exclusion": "No build was produced."
+            },
+            {
+              "id": "OPS-1",
+              "status": "missing",
+              "role": "Release manager",
+              "artifact": "The release approval and a rehearsed rollback result.",
+              "scope": "The release containing the sprint's work.",
+              "exclusion": "Nothing was released."
+            },
+            {
+              "id": "OPS-2",
+              "status": "missing",
+              "role": "Operations lead",
+              "artifact": "A monitoring check after release and the follow-up recorded for its findings.",
+              "scope": "The running service after the release.",
+              "exclusion": "Nothing is running in production."
+            }
+          ],
+          "verified_decisions": 0,
+          "phases": [
+            {
+              "name": "Inception",
+              "check_ids": ["INC-1", "INC-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            },
+            {
+              "name": "Construction",
+              "check_ids": ["CON-1", "CON-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            },
+            {
+              "name": "Operations",
+              "check_ids": ["OPS-1", "OPS-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            }
+          ]
+        }
+      ],
+      "context": {
+        "anchor": "component:default/demo",
+        "view": "failed_checks",
+        "version": 1,
+        "recorded_at": "2026-06-13T09:00:00+00:00",
+        "citations": []
+      }
+    },
+    {
+      "sprint": "SS-32",
+      "start": "2026-05-11T09:00:00+00:00",
+      "end": "2026-05-13T09:00:00+00:00",
+      "accepted_per_40h": 1.33,
+      "accepted": 3,
+      "pending": 0,
+      "person_hours": 90,
+      "rework_pct": 10.0,
+      "ready": 4,
+      "selected": 4,
+      "returned": 1,
+      "alignment": [
+        {
+          "name": "OWASP Top 10 (2025)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 10,
+            "na": 0
+          },
+          "applicable": 10,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "A01",
+              "description": "Verify server-side authorization for each resource and tenant.",
+              "status": "missing"
+            },
+            {
+              "id": "A02",
+              "description": "Review production defaults, debug settings and exposed services.",
+              "status": "missing"
+            },
+            {
+              "id": "A03",
+              "description": "Verify dependency provenance and review vulnerability scan results.",
+              "status": "missing"
+            },
+            {
+              "id": "A04",
+              "description": "Check protection of sensitive data in transit and at rest.",
+              "status": "missing"
+            },
+            {
+              "id": "A05",
+              "description": "Verify parameterized queries and context-specific output encoding.",
+              "status": "missing"
+            },
+            {
+              "id": "A06",
+              "description": "Review threat models and security requirements for changed flows.",
+              "status": "missing"
+            },
+            {
+              "id": "A07",
+              "description": "Test authentication and session expiration policies.",
+              "status": "missing"
+            },
+            {
+              "id": "A08",
+              "description": "Verify build and update integrity before deployment.",
+              "status": "missing"
+            },
+            {
+              "id": "A09",
+              "description": "Test security event logging and alert delivery without leaking secrets.",
+              "status": "missing"
+            },
+            {
+              "id": "A10",
+              "description": "Verify failures preserve access restrictions and avoid sensitive error detail.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "A01",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Test results showing cross-tenant and cross-role requests are denied on the server.",
+              "scope": "Each resource and route the sprint adds or changes.",
+              "exclusion": "No changed route, query or job reads or writes protected data."
+            },
+            {
+              "id": "A02",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A reviewed production configuration diff with debug settings off and exposed ports listed.",
+              "scope": "Production settings and infrastructure in the sprint.",
+              "exclusion": "No configuration, image or infrastructure change ships."
+            },
+            {
+              "id": "A03",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "The lockfile diff, the source of each new package and a reviewer's decision on every open scan finding. A scan with no reviewer decision is not enough.",
+              "scope": "Direct and transitive dependencies, base images and build plugins changed in the sprint.",
+              "exclusion": "No dependency, image or build tool changed and the last review still covers the shipped lockfile."
+            },
+            {
+              "id": "A04",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A data flow note naming sensitive fields, with transport and storage encryption test results.",
+              "scope": "Sensitive data the change stores or sends.",
+              "exclusion": "The reviewer confirms that no sensitive data is stored or sent."
+            },
+            {
+              "id": "A05",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Tests that pass hostile input through each new query, command and rendered field.",
+              "scope": "Input that reaches a query, shell, template or page.",
+              "exclusion": "No changed code accepts external input."
+            },
+            {
+              "id": "A06",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A threat model update with its accepted risks and linked security requirements.",
+              "scope": "New or changed user and data flows.",
+              "exclusion": "No flow, trust boundary or asset changed."
+            },
+            {
+              "id": "A07",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Test results for sign-in, session expiry, sign-out and failed attempts.",
+              "scope": "Authentication and session code or settings.",
+              "exclusion": "Authentication is unchanged and supplied by a separately reviewed service."
+            },
+            {
+              "id": "A08",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Build provenance showing that the deployed artifact matches the reviewed commit.",
+              "scope": "The build, signing and update path.",
+              "exclusion": "Nothing from the sprint is built or deployed."
+            },
+            {
+              "id": "A09",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A test alert traced to its recipient and a log sample with no secrets in it.",
+              "scope": "Security events the change creates or affects.",
+              "exclusion": "The change adds no security event and leaves logging unchanged."
+            },
+            {
+              "id": "A10",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Tests that force errors and timeouts and show that access stays denied and messages stay generic.",
+              "scope": "Failure paths in changed code.",
+              "exclusion": "No executable code changed."
+            }
+          ],
+          "verified_decisions": 0
+        },
+        {
+          "name": "MITRE ATLAS (selected mitigations)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 5,
+            "na": 0
+          },
+          "applicable": 5,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "AML.M0004",
+              "description": "Verify limits on AI model requests.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0005",
+              "description": "Review permissions on stored models and datasets.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0019",
+              "description": "Verify production access restrictions for model endpoints and data.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0020",
+              "description": "Review test evidence for generative AI input and output safeguards.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0028",
+              "description": "Check that each agent can use only the tools required by its role.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "AML.M0004",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "Configured request limits and a test showing that excess calls are refused.",
+              "scope": "Each model endpoint the project calls or serves.",
+              "exclusion": "The reviewer confirms that the project has no model endpoint."
+            },
+            {
+              "id": "AML.M0005",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "An access list for stored models and datasets with its review date.",
+              "scope": "Model files, training data, embeddings and prompts at rest.",
+              "exclusion": "The reviewer confirms that no model or dataset is stored."
+            },
+            {
+              "id": "AML.M0019",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "The production access policy and a test of a denied identity.",
+              "scope": "Production model endpoints and their data.",
+              "exclusion": "The reviewer confirms that no model runs in production."
+            },
+            {
+              "id": "AML.M0020",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "Test results for prompt injection, unsafe output and data disclosure.",
+              "scope": "Generative AI inputs and outputs.",
+              "exclusion": "The reviewer confirms that the project has no generative AI feature."
+            },
+            {
+              "id": "AML.M0028",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "The tool allowlist for each agent role with a test showing that an unlisted tool call is refused.",
+              "scope": "Every agent, its credentials and its tools, including coding agents with write access.",
+              "exclusion": "The reviewer confirms that no agent acts for the project."
+            }
+          ],
+          "verified_decisions": 0
+        },
+        {
+          "name": "AI-DLC (local practices)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 6,
+            "na": 0
+          },
+          "applicable": 6,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "INC-1",
+              "description": "Inception \u00b7 Confirm a human approved requirements and acceptance criteria.",
+              "status": "missing"
+            },
+            {
+              "id": "INC-2",
+              "description": "Inception \u00b7 Review the impact analysis, security risks and plan.",
+              "status": "missing"
+            },
+            {
+              "id": "CON-1",
+              "description": "Construction \u00b7 Link reviewed code changes to approved requirements.",
+              "status": "missing"
+            },
+            {
+              "id": "CON-2",
+              "description": "Construction \u00b7 Record build, functional and security test results.",
+              "status": "missing"
+            },
+            {
+              "id": "OPS-1",
+              "description": "Operations \u00b7 Review release approval and rollback readiness.",
+              "status": "missing"
+            },
+            {
+              "id": "OPS-2",
+              "description": "Operations \u00b7 Verify monitoring and follow-up on operational feedback.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "INC-1",
+              "status": "missing",
+              "role": "Product Owner",
+              "artifact": "The dated approval of the requirements and acceptance criteria.",
+              "scope": "Every request selected for the sprint.",
+              "exclusion": "No requirement entered the sprint."
+            },
+            {
+              "id": "INC-2",
+              "status": "missing",
+              "role": "Architect",
+              "artifact": "The reviewed impact report, security risks and plan.",
+              "scope": "Every change planned in the sprint.",
+              "exclusion": "No change was planned."
+            },
+            {
+              "id": "CON-1",
+              "status": "missing",
+              "role": "Engineering representative",
+              "artifact": "Merged reviews linked to the approved request IDs.",
+              "scope": "Code produced for the sprint.",
+              "exclusion": "No code was produced."
+            },
+            {
+              "id": "CON-2",
+              "status": "missing",
+              "role": "Engineering representative",
+              "artifact": "Build, functional and security test results for the released commit.",
+              "scope": "The commit proposed for release.",
+              "exclusion": "No build was produced."
+            },
+            {
+              "id": "OPS-1",
+              "status": "missing",
+              "role": "Release manager",
+              "artifact": "The release approval and a rehearsed rollback result.",
+              "scope": "The release containing the sprint's work.",
+              "exclusion": "Nothing was released."
+            },
+            {
+              "id": "OPS-2",
+              "status": "missing",
+              "role": "Operations lead",
+              "artifact": "A monitoring check after release and the follow-up recorded for its findings.",
+              "scope": "The running service after the release.",
+              "exclusion": "Nothing is running in production."
+            }
+          ],
+          "verified_decisions": 0,
+          "phases": [
+            {
+              "name": "Inception",
+              "check_ids": ["INC-1", "INC-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            },
+            {
+              "name": "Construction",
+              "check_ids": ["CON-1", "CON-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            },
+            {
+              "name": "Operations",
+              "check_ids": ["OPS-1", "OPS-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            }
+          ]
+        }
+      ],
+      "context": {
+        "anchor": "component:default/demo",
+        "view": "failed_checks",
+        "version": 1,
+        "recorded_at": "2026-05-16T09:00:00+00:00",
+        "citations": []
+      }
+    },
+    {
+      "sprint": "SS-31",
+      "start": "2026-05-04T09:00:00+00:00",
+      "end": "2026-05-06T09:00:00+00:00",
+      "accepted_per_40h": 8.0,
+      "accepted": 2,
+      "pending": 0,
+      "person_hours": 10,
+      "rework_pct": 10.0,
+      "ready": 2,
+      "selected": 2,
+      "returned": 0,
+      "alignment": [
+        {
+          "name": "OWASP Top 10 (2025)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 10,
+            "na": 0
+          },
+          "applicable": 10,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "A01",
+              "description": "Verify server-side authorization for each resource and tenant.",
+              "status": "missing"
+            },
+            {
+              "id": "A02",
+              "description": "Review production defaults, debug settings and exposed services.",
+              "status": "missing"
+            },
+            {
+              "id": "A03",
+              "description": "Verify dependency provenance and review vulnerability scan results.",
+              "status": "missing"
+            },
+            {
+              "id": "A04",
+              "description": "Check protection of sensitive data in transit and at rest.",
+              "status": "missing"
+            },
+            {
+              "id": "A05",
+              "description": "Verify parameterized queries and context-specific output encoding.",
+              "status": "missing"
+            },
+            {
+              "id": "A06",
+              "description": "Review threat models and security requirements for changed flows.",
+              "status": "missing"
+            },
+            {
+              "id": "A07",
+              "description": "Test authentication and session expiration policies.",
+              "status": "missing"
+            },
+            {
+              "id": "A08",
+              "description": "Verify build and update integrity before deployment.",
+              "status": "missing"
+            },
+            {
+              "id": "A09",
+              "description": "Test security event logging and alert delivery without leaking secrets.",
+              "status": "missing"
+            },
+            {
+              "id": "A10",
+              "description": "Verify failures preserve access restrictions and avoid sensitive error detail.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "A01",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Test results showing cross-tenant and cross-role requests are denied on the server.",
+              "scope": "Each resource and route the sprint adds or changes.",
+              "exclusion": "No changed route, query or job reads or writes protected data."
+            },
+            {
+              "id": "A02",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A reviewed production configuration diff with debug settings off and exposed ports listed.",
+              "scope": "Production settings and infrastructure in the sprint.",
+              "exclusion": "No configuration, image or infrastructure change ships."
+            },
+            {
+              "id": "A03",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "The lockfile diff, the source of each new package and a reviewer's decision on every open scan finding. A scan with no reviewer decision is not enough.",
+              "scope": "Direct and transitive dependencies, base images and build plugins changed in the sprint.",
+              "exclusion": "No dependency, image or build tool changed and the last review still covers the shipped lockfile."
+            },
+            {
+              "id": "A04",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A data flow note naming sensitive fields, with transport and storage encryption test results.",
+              "scope": "Sensitive data the change stores or sends.",
+              "exclusion": "The reviewer confirms that no sensitive data is stored or sent."
+            },
+            {
+              "id": "A05",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Tests that pass hostile input through each new query, command and rendered field.",
+              "scope": "Input that reaches a query, shell, template or page.",
+              "exclusion": "No changed code accepts external input."
+            },
+            {
+              "id": "A06",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A threat model update with its accepted risks and linked security requirements.",
+              "scope": "New or changed user and data flows.",
+              "exclusion": "No flow, trust boundary or asset changed."
+            },
+            {
+              "id": "A07",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Test results for sign-in, session expiry, sign-out and failed attempts.",
+              "scope": "Authentication and session code or settings.",
+              "exclusion": "Authentication is unchanged and supplied by a separately reviewed service."
+            },
+            {
+              "id": "A08",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Build provenance showing that the deployed artifact matches the reviewed commit.",
+              "scope": "The build, signing and update path.",
+              "exclusion": "Nothing from the sprint is built or deployed."
+            },
+            {
+              "id": "A09",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A test alert traced to its recipient and a log sample with no secrets in it.",
+              "scope": "Security events the change creates or affects.",
+              "exclusion": "The change adds no security event and leaves logging unchanged."
+            },
+            {
+              "id": "A10",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Tests that force errors and timeouts and show that access stays denied and messages stay generic.",
+              "scope": "Failure paths in changed code.",
+              "exclusion": "No executable code changed."
+            }
+          ],
+          "verified_decisions": 0
+        },
+        {
+          "name": "MITRE ATLAS (selected mitigations)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 5,
+            "na": 0
+          },
+          "applicable": 5,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "AML.M0004",
+              "description": "Verify limits on AI model requests.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0005",
+              "description": "Review permissions on stored models and datasets.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0019",
+              "description": "Verify production access restrictions for model endpoints and data.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0020",
+              "description": "Review test evidence for generative AI input and output safeguards.",
+              "status": "missing"
+            },
+            {
+              "id": "AML.M0028",
+              "description": "Check that each agent can use only the tools required by its role.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "AML.M0004",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "Configured request limits and a test showing that excess calls are refused.",
+              "scope": "Each model endpoint the project calls or serves.",
+              "exclusion": "The reviewer confirms that the project has no model endpoint."
+            },
+            {
+              "id": "AML.M0005",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "An access list for stored models and datasets with its review date.",
+              "scope": "Model files, training data, embeddings and prompts at rest.",
+              "exclusion": "The reviewer confirms that no model or dataset is stored."
+            },
+            {
+              "id": "AML.M0019",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "The production access policy and a test of a denied identity.",
+              "scope": "Production model endpoints and their data.",
+              "exclusion": "The reviewer confirms that no model runs in production."
+            },
+            {
+              "id": "AML.M0020",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "Test results for prompt injection, unsafe output and data disclosure.",
+              "scope": "Generative AI inputs and outputs.",
+              "exclusion": "The reviewer confirms that the project has no generative AI feature."
+            },
+            {
+              "id": "AML.M0028",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "The tool allowlist for each agent role with a test showing that an unlisted tool call is refused.",
+              "scope": "Every agent, its credentials and its tools, including coding agents with write access.",
+              "exclusion": "The reviewer confirms that no agent acts for the project."
+            }
+          ],
+          "verified_decisions": 0
+        },
+        {
+          "name": "AI-DLC (local practices)",
+          "counts": {
+            "pass": 0,
+            "fail": 0,
+            "missing": 6,
+            "na": 0
+          },
+          "applicable": 6,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "INC-1",
+              "description": "Inception \u00b7 Confirm a human approved requirements and acceptance criteria.",
+              "status": "missing"
+            },
+            {
+              "id": "INC-2",
+              "description": "Inception \u00b7 Review the impact analysis, security risks and plan.",
+              "status": "missing"
+            },
+            {
+              "id": "CON-1",
+              "description": "Construction \u00b7 Link reviewed code changes to approved requirements.",
+              "status": "missing"
+            },
+            {
+              "id": "CON-2",
+              "description": "Construction \u00b7 Record build, functional and security test results.",
+              "status": "missing"
+            },
+            {
+              "id": "OPS-1",
+              "description": "Operations \u00b7 Review release approval and rollback readiness.",
+              "status": "missing"
+            },
+            {
+              "id": "OPS-2",
+              "description": "Operations \u00b7 Verify monitoring and follow-up on operational feedback.",
+              "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "INC-1",
+              "status": "missing",
+              "role": "Product Owner",
+              "artifact": "The dated approval of the requirements and acceptance criteria.",
+              "scope": "Every request selected for the sprint.",
+              "exclusion": "No requirement entered the sprint."
+            },
+            {
+              "id": "INC-2",
+              "status": "missing",
+              "role": "Architect",
+              "artifact": "The reviewed impact report, security risks and plan.",
+              "scope": "Every change planned in the sprint.",
+              "exclusion": "No change was planned."
+            },
+            {
+              "id": "CON-1",
+              "status": "missing",
+              "role": "Engineering representative",
+              "artifact": "Merged reviews linked to the approved request IDs.",
+              "scope": "Code produced for the sprint.",
+              "exclusion": "No code was produced."
+            },
+            {
+              "id": "CON-2",
+              "status": "missing",
+              "role": "Engineering representative",
+              "artifact": "Build, functional and security test results for the released commit.",
+              "scope": "The commit proposed for release.",
+              "exclusion": "No build was produced."
+            },
+            {
+              "id": "OPS-1",
+              "status": "missing",
+              "role": "Release manager",
+              "artifact": "The release approval and a rehearsed rollback result.",
+              "scope": "The release containing the sprint's work.",
+              "exclusion": "Nothing was released."
+            },
+            {
+              "id": "OPS-2",
+              "status": "missing",
+              "role": "Operations lead",
+              "artifact": "A monitoring check after release and the follow-up recorded for its findings.",
+              "scope": "The running service after the release.",
+              "exclusion": "Nothing is running in production."
+            }
+          ],
+          "verified_decisions": 0,
+          "phases": [
+            {
+              "name": "Inception",
+              "check_ids": ["INC-1", "INC-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            },
+            {
+              "name": "Construction",
+              "check_ids": ["CON-1", "CON-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            },
+            {
+              "name": "Operations",
+              "check_ids": ["OPS-1", "OPS-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            }
+          ]
+        }
+      ],
+      "context": {
+        "anchor": "component:default/demo",
+        "view": "failed_checks",
+        "version": 1,
+        "recorded_at": "2026-05-09T09:00:00+00:00",
+        "citations": []
+      }
+    }
+  ],
+  "comparison": {
+    "version": 1,
+    "team": "demo-team",
+    "component": "component:default/demo",
+    "cutoff": "2026-07-06T00:00:00+00:00",
+    "follow_up_days": 14,
+    "comparable": true,
+    "reasons": [],
+    "cohorts": {
+      "baseline": {
+        "start": "2026-05-01T00:00:00+00:00",
+        "end": "2026-05-31T00:00:00+00:00",
+        "sprints": 2,
+        "selected": 6,
+        "pending": 0,
+        "work_mix": {
+          "feature": 4,
+          "defect": 2
+        }
+      },
+      "comparison": {
+        "start": "2026-06-01T00:00:00+00:00",
+        "end": "2026-06-15T00:00:00+00:00",
+        "sprints": 1,
+        "selected": 8,
+        "pending": 0,
+        "work_mix": {
+          "feature": 5,
+          "defect": 3
+        }
+      }
+    },
+    "measures": [
+      {
+        "id": "productivity",
+        "label": "Accepted specs per 40 person-hours",
+        "unit": "specs",
+        "baseline": {
+          "value": 2.0,
+          "numerator": 5,
+          "denominator": 100,
+          "missing": null
+        },
+        "comparison": {
+          "value": 2.4,
+          "numerator": 6,
+          "denominator": 100,
+          "missing": null
+        },
+        "change": 0.4,
+        "relative_pct": 20.0
+      },
+      {
+        "id": "rework",
+        "label": "Rework share of person-hours",
+        "unit": "percent",
+        "baseline": {
+          "value": 10.0,
+          "numerator": 10,
+          "denominator": 100,
+          "missing": null
+        },
+        "comparison": {
+          "value": 25.0,
+          "numerator": 25,
+          "denominator": 100,
+          "missing": null
+        },
+        "change": 15.0,
+        "relative_pct": null
+      },
+      {
+        "id": "returns",
+        "label": "Returned handoffs",
+        "unit": "percent",
+        "baseline": {
+          "value": 16.67,
+          "numerator": 1,
+          "denominator": 6,
+          "missing": null
+        },
+        "comparison": {
+          "value": 25.0,
+          "numerator": 2,
+          "denominator": 8,
+          "missing": null
+        },
+        "change": 8.33,
+        "relative_pct": null
+      },
+      {
+        "id": "delivery_share",
+        "label": "Confirmed in production within the window",
+        "unit": "percent",
+        "baseline": {
+          "value": 80.0,
+          "numerator": 4,
+          "denominator": 5,
+          "missing": null
+        },
+        "comparison": {
+          "value": 50.0,
+          "numerator": 3,
+          "denominator": 6,
+          "missing": null
+        },
+        "change": -30.0,
+        "relative_pct": null
+      },
+      {
+        "id": "delivery_hours",
+        "label": "Median time from acceptance to production",
+        "unit": "hours",
+        "baseline": {
+          "value": 60.0,
+          "sample": 4,
+          "missing": null
+        },
+        "comparison": {
+          "value": 36.0,
+          "sample": 3,
+          "missing": null
+        },
+        "change": -24.0,
+        "relative_pct": -40.0
+      },
+      {
+        "id": "review_1",
+        "label": "OWASP Top 10 (2025) alignment",
+        "unit": "percent",
+        "baseline": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 20,
+          "missing": null,
+          "verified_decisions": 0
+        },
+        "comparison": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 10,
+          "missing": null,
+          "verified_decisions": 0
+        },
+        "change": 0.0,
+        "relative_pct": null
+      },
+      {
+        "id": "review_2",
+        "label": "MITRE ATLAS (selected mitigations) alignment",
+        "unit": "percent",
+        "baseline": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 10,
+          "missing": null,
+          "verified_decisions": 0
+        },
+        "comparison": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 5,
+          "missing": null,
+          "verified_decisions": 0
+        },
+        "change": 0.0,
+        "relative_pct": null
+      },
+      {
+        "id": "review_3",
+        "label": "AI-DLC (local practices) alignment",
+        "unit": "percent",
+        "baseline": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 12,
+          "missing": null,
+          "verified_decisions": 0
+        },
+        "comparison": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 6,
+          "missing": null,
+          "verified_decisions": 0
+        },
+        "change": 0.0,
+        "relative_pct": null
+      }
+    ],
+    "operations": [
+      {
+        "id": "df",
+        "unit": "deployments per week",
+        "baseline": {
+          "value": 2,
+          "sample": 10
+        },
+        "comparison": {
+          "value": 3,
+          "sample": 15
+        },
+        "change": 1,
+        "relative_pct": 50.0
+      },
+      {
+        "id": "mltc",
+        "unit": null,
+        "baseline": {
+          "value": null,
+          "sample": null,
+          "missing": "not supplied"
+        },
+        "comparison": {
+          "value": null,
+          "sample": null,
+          "missing": "not supplied"
+        },
+        "change": null,
+        "relative_pct": null
+      },
+      {
+        "id": "cfr",
+        "unit": "fraction",
+        "baseline": {
+          "value": 0.1,
+          "sample": 10
+        },
+        "comparison": {
+          "value": 0.2,
+          "sample": 15
+        },
+        "change": 0.1,
+        "relative_pct": 100.0
+      },
+      {
+        "id": "mttr",
+        "unit": null,
+        "baseline": {
+          "value": null,
+          "sample": null,
+          "missing": "not supplied"
+        },
+        "comparison": {
+          "value": null,
+          "sample": null,
+          "missing": "not supplied"
+        },
+        "change": null,
+        "relative_pct": null
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "search-success",
+        "unit": "percent of sessions",
+        "direction": "increase",
+        "source": "analytics/search-success",
+        "baseline": {
+          "value": 62,
+          "start": "2026-05-18T00:00:00Z",
+          "end": "2026-06-01T00:00:00Z"
+        },
+        "comparison": {
+          "value": 64.5,
+          "start": "2026-06-15T00:00:00Z",
+          "end": "2026-06-29T00:00:00Z"
+        },
+        "change": 2.5,
+        "assessment": "improved"
+      },
+      {
+        "id": "support-contacts",
+        "unit": "contacts per week",
+        "direction": "decrease",
+        "source": null,
+        "baseline": null,
+        "comparison": null,
+        "change": null,
+        "assessment": "unknown"
+      }
+    ]
+  }
+}

@@ -8,9 +8,10 @@ from time import perf_counter
 from pathlib import Path
 
 if __package__:
-    from . import graph, spec_sprint, delivery, follow_up
+    from . import compare, graph, spec_sprint, delivery, follow_up
     from .ecl import Graph, add_sprint, CATALOG
 else:
+    import compare
     import graph
     import spec_sprint
     import delivery
@@ -81,7 +82,10 @@ def main():
     parser.add_argument("--releases", type=Path, action="append", default=[],
                         help="Request-to-release mappings for publish")
     parser.add_argument("--follow-up-days", type=int, default=14)
+    parser.add_argument("--comparison", type=Path, help="Cohort comparison to include with publish")
     args = parser.parse_args()
+    if args.comparison and (args.command != "publish" or not args.snapshot or len(args.releases) > 1):
+        parser.error("--comparison needs publish, --snapshot and at most one release mapping")
     if args.releases and args.command != "publish":
         parser.error("--releases applies to publish")
     if not 1 <= args.samples <= 100 or (args.samples != 1 and args.command != "query"):
@@ -143,7 +147,11 @@ def main():
             if args.require_fresh:
                 for view in views.values():
                     delivery.require_fresh(view, now)
-            spec_sprint.write_backstage(args.backstage_dir, rows, views)
+            compared = compare.compare(
+                args.snapshot, follow_up.load(args.comparison), trusted_evidence=args.trusted_evidence,
+                releases=follow_up.load(args.releases[0]) if args.releases else None,
+            ) if args.comparison else None
+            spec_sprint.write_backstage(args.backstage_dir, rows, views, compared)
             return
         if args.command == "query":
             if not args.ecl or not args.anchor:

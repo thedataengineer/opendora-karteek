@@ -131,7 +131,7 @@ def alignment_table(rows):
                        f"{counts['missing']} | {counts['na']} | {needed or '—'} |")
 
 
-def write_backstage(directory, rows, deliveries=None):
+def write_backstage(directory, rows, deliveries=None, comparison=None):
     """Publish only project aggregates and public check descriptions."""
     directory.mkdir(parents=True, exist_ok=True)
     if any(directory.iterdir()):
@@ -157,6 +157,8 @@ def write_backstage(directory, rows, deliveries=None):
         report = {"version": 1, "project": project, "sprints": sprints[::-1]}
         if deliveries is not None:
             report["delivery"] = deliveries[project]
+        if comparison and any(s["context"]["anchor"] == comparison["component"] for s in sprints):
+            report["comparison"] = comparison
         path = directory / f"{project}.json"
         with path.open("x", encoding="utf-8") as output:
             json.dump(report, output, indent=2)

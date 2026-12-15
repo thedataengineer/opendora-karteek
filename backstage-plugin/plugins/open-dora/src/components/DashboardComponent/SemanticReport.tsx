@@ -4,6 +4,7 @@ import { Box, Button, Grid, TextField, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
 import { useAsyncRetry } from 'react-use';
 import { z } from 'zod';
+import { CohortComparison, comparisonSchema } from './CohortComparison';
 import { DeliveryExplorer, deliverySchema } from './DeliveryExplorer';
 import { DeliveryFollowUp, followUpSchema } from './DeliveryFollowUp';
 import {
@@ -18,6 +19,7 @@ const percent = z.number().min(0).max(100).nullable();
 const reportSchema = z.object({
   version: z.literal(1),
   delivery: deliverySchema.optional(),
+  comparison: comparisonSchema.optional(),
   project: z.string(),
   sprints: z.array(
     z.object({
@@ -228,6 +230,9 @@ const ProjectReport = ({
         report.sprints.some(row => row.context.anchor !== delivery.entity))
     )
       throw new Error('Unexpected delivery scope');
+    const compared = report.comparison?.component;
+    if (compared && report.sprints.some(row => row.context.anchor !== compared))
+      throw new Error('Unexpected comparison scope');
     if (report.project !== project) throw new Error('Unexpected project');
     if (
       entityRef &&
@@ -248,6 +253,7 @@ const ProjectReport = ({
           </Box>
         )}
         {value && <SprintResults sprints={value.sprints} />}
+        {value?.comparison && <CohortComparison data={value.comparison} />}
         {value?.delivery && <DeliveryExplorer delivery={value.delivery} />}
       </InfoCard>
     </Box>
