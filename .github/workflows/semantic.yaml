@@ -1,0 +1,22 @@
+name: Semantic Engineering
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  metric-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 semantic/graph.py check
+      - run: python3 -m unittest discover -s semantic
+      - name: Report Spec Sprint outcomes
+        run: python3 semantic/spec_sprint.py >> "$GITHUB_STEP_SUMMARY"
