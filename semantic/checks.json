@@ -1,0 +1,29 @@
+{
+  "OWASP Top 10 (2025)": {
+    "A01": "Verify server-side authorization for each resource and tenant.",
+    "A02": "Review production defaults, debug settings and exposed services.",
+    "A03": "Verify dependency provenance and review vulnerability scan results.",
+    "A04": "Check protection of sensitive data in transit and at rest.",
+    "A05": "Verify parameterized queries and context-specific output encoding.",
+    "A06": "Review threat models and security requirements for changed flows.",
+    "A07": "Test authentication and session expiration policies.",
+    "A08": "Verify build and update integrity before deployment.",
+    "A09": "Test security event logging and alert delivery without leaking secrets.",
+    "A10": "Verify failures preserve access restrictions and avoid sensitive error detail."
+  },
+  "MITRE ATLAS (selected mitigations)": {
+    "AML.M0004": "Verify limits on AI model requests.",
+    "AML.M0005": "Review permissions on stored models and datasets.",
+    "AML.M0019": "Verify production access restrictions for model endpoints and data.",
+    "AML.M0020": "Review test evidence for generative AI input and output safeguards.",
+    "AML.M0028": "Check that each agent can use only the tools required by its role."
+  },
+  "AI-DLC (local practices)": {
+    "INC-1": "Inception · Confirm a human approved requirements and acceptance criteria.",
+    "INC-2": "Inception · Review the impact analysis, security risks and plan.",
+    "CON-1": "Construction · Link reviewed code changes to approved requirements.",
+    "CON-2": "Construction · Record build, functional and security test results.",
+    "OPS-1": "Operations · Review release approval and rollback readiness.",
+    "OPS-2": "Operations · Verify monitoring and follow-up on operational feedback."
+  }
+}
