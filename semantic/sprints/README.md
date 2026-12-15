@@ -34,7 +34,7 @@ handoff measures elapsed time and does not enter the productivity calculation.
    Record a subsequent attempt in a new sprint under the same project and
    request ID. The report rejects duplicate accepted IDs within a project
    across the supplied snapshots.
-4. Missing effort or any pending handoff leaves the productivity rate blank.
+4. A missing canonical component reference, missing effort or any pending handoff leaves the productivity rate blank.
    Recorded positive effort with no handoffs, or with every handoff returned,
    produces zero. Older snapshots still report the measures their data supports.
 
@@ -103,3 +103,66 @@ as implementation proceeds. Compare cohorts with similar follow-up time.
 Missing denominators and missing durations display as a dash or JSON null.
 The detail list distinguishes missing evidence, ready work waiting for
 handoff, and requests needing another workshop.
+
+## Measure secure coding and AI-DLC alignment
+
+Use one review per check for the project and sprint. Scope the evidence to
+the work being assessed. A score describes recorded review outcomes, not
+a vulnerability scan or a certification. The [check catalog](../checks.json)
+uses three independent groups.
+
+- [OWASP Top 10 for web applications, 2025](https://top10.owasp.org/) has
+  one local review prompt per category.
+- [MITRE ATLAS](https://atlas.mitre.org/) covers five selected mitigations
+  for AI access, query limits, guardrails and tool permissions. The IDs
+  follow [MITRE's ATLAS data](https://github.com/mitre-atlas/atlas-data).
+- [AWS AI-DLC](https://aws.amazon.com/blogs/devops/building-with-ai-dlc-using-amazon-q-developer/)
+  informs six local checks across inception, construction and operations.
+
+Add a `reviews` object to the sprint snapshot. Use `pass`, `fail` or `na`.
+Every entry requires a reviewer and an evidence reference. Exclusions also
+require a reason. Leave unreviewed checks out. Only independently registered passes and exclusions earn credit.
+Failures stay visible even if the independent record is absent.
+
+```json
+{
+  "reviews": {
+    "A03": {"status": "fail", "reviewer": "appsec", "evidence": "build-42/dependency-review"},
+    "INC-1": {"status": "pass", "reviewer": "product", "evidence": "decision-22"}
+  }
+}
+```
+
+**Alignment = 100 × passed / (catalog checks − justified exclusions).**
+Missing and unverified checks stay in the denominator. If every check is excluded the
+score is undefined. A completely unreviewed group scores zero with all
+checks marked missing. Inspect individual failures regardless of the score.
+Scores have no effect on the productivity numerator and do not block merges.
+
+Set `entity_ref` to the canonical Backstage component reference and
+`recorded_at` to the observation time for [SKG queries](../SKG.md).
+
+### Trusted evidence
+
+Use `--trusted-evidence /path/to/registry` with the sprint or SKG command.
+The operator supplies this directory from a trusted review system, outside
+the checkout and read-only to the reporting job. Never use an untrusted PR
+to select or populate it. Without the option, claimed passes and exclusions
+count as missing. The sample and unprivileged CI intentionally receive
+zero verified credit.
+
+After verifying the reviewer, scope and evidence, the independent publisher
+stores the nonempty artifact under its lowercase SHA-256 digest. The publisher
+also stores a JSON object named `<sha256 of exact snapshot bytes>.json`,
+mapping approved check IDs to their respective artifact digests. The snapshot
+digest binds the decision to the project, sprint, reviewer, status, evidence
+reference and exclusion reason. Any edit needs a new approval. Missing or
+tampered artifacts referenced by an existing record stop publication.
+The registry is the trust boundary. The exporter checks byte integrity and
+approval binding. It does not judge the content of test reports.
+
+Use exactly one project name per canonical component and one component per
+project across a report run. Request IDs and sprint IDs are compared without
+case distinctions. Include all relevant snapshots in one run for cross-sprint
+deduplication. Future observations and events are rejected. For an undated
+snapshot the current reporting time is the latest permitted event time.
