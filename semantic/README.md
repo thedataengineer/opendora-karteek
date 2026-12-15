@@ -11,6 +11,9 @@ reach the implementation backlog. Use `python3 semantic/graph.py impact spec_spr
 to trace the report, snapshots and checks. The export keeps this process under
 `processes` so it does not enter DORA benchmark or chart validation.
 
+For typed relationships and time-aware evidence paths, see the
+[SKG and Entity Context Linkage guide](SKG.md).
+
 ## Trace a change
 
 Run these commands from the repository root with Python 3.9 or newer.
@@ -68,11 +71,19 @@ refactors may require adapting the checks. Run the affected application tests
 as well. SQL syntax, numeric results and the accuracy of prose definitions
 require separate verification.
 
-### Known differences
+### Database checks
 
-- The dashboard and mock contract expose all four benchmarks. Go currently
-  accepts only `df` and `mltc`. The checker reports the two unavailable
-  benchmarks and fails if Go support changes without updating the model.
-- Recovery time is labeled as a mean while the period queries use a median.
-  The model records this as a review note. Remove it when the team has
-  reconciled the definition, labels, queries and tests.
+The Go API workflow runs all four benchmarks and 15 time series combinations
+against a disposable MariaDB fixture. To repeat locally, set
+`OPENDORA_TEST_DSN` to a dedicated, empty test database and run
+`go test -count=1 ./api/sql_client` from `devlake-go`. The integration test
+creates connection-local temporary tables. Without the DSN the database
+test is skipped.
+
+The API reports arithmetic mean recovery time and median change lead time
+in hours. CFR time series are fractions and the benchmark displays a percentage.
+The project filter accepts a full GitHub owner/repository slug or a bare
+repository name. Full slugs match the whole repository field. Bare names
+match the segment after the last slash. Recovery uses boards mapped to the same DevLake project
+as that repository. If multiple repositories share a project, their board
+incidents are shared. Use full slugs to disambiguate repositories in different organizations.
