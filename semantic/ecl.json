@@ -1,0 +1,152 @@
+{
+  "metric_lineage": {
+    "version": 1,
+    "owner": "OpenDORA maintainers",
+    "intent": "Which code supplies a dashboard metric?",
+    "types": [
+      "Scenario",
+      "Organism",
+      "Service",
+      "File"
+    ],
+    "edges": [
+      "SHOWN_BY",
+      "CALLS",
+      "IMPLEMENTED_BY"
+    ],
+    "max_hops": 3,
+    "fresh_minutes": 60,
+    "p95_ms": 2000,
+    "temporal": "as_of"
+  },
+  "spec_review": {
+    "version": 1,
+    "owner": "Product Owner",
+    "intent": "Where is the specification review process implemented?",
+    "types": [
+      "Persona",
+      "Scenario",
+      "Page",
+      "Service",
+      "Module"
+    ],
+    "edges": [
+      "PERFORMS",
+      "PRESENTED_ON",
+      "READS_FROM",
+      "IMPLEMENTED_BY"
+    ],
+    "max_hops": 4,
+    "fresh_minutes": 60,
+    "p95_ms": 2000,
+    "temporal": "as_of"
+  },
+  "spec_productivity": {
+    "version": 1,
+    "owner": "Product Owner",
+    "intent": "What was the accepted output per 40 person-hours for this project?",
+    "types": [
+      "Service",
+      "SpecSprint"
+    ],
+    "edges": [
+      "HAS_SPRINT"
+    ],
+    "max_hops": 1,
+    "fresh_minutes": 1440,
+    "p95_ms": 2000,
+    "temporal": "as_of"
+  },
+  "failed_checks": {
+    "version": 1,
+    "owner": "Security reviewer",
+    "intent": "Which reviewed checks failed for this project and sprint?",
+    "types": [
+      "Service",
+      "SpecSprint",
+      "CheckResult"
+    ],
+    "edges": [
+      "HAS_SPRINT",
+      "FAILED_CHECK"
+    ],
+    "max_hops": 2,
+    "fresh_minutes": 1440,
+    "p95_ms": 2000,
+    "temporal": "as_of"
+  },
+  "incident_blast_radius": {
+    "version": 1,
+    "owner": "Operations team",
+    "intent": "Which personas and scenarios were affected when an alert was raised?",
+    "types": [
+      "Alert",
+      "Service",
+      "Module",
+      "Scenario",
+      "Persona"
+    ],
+    "edges": [
+      "AFFECTS",
+      "IMPLEMENTED_BY",
+      "SUPPORTS",
+      "USED_BY"
+    ],
+    "max_hops": 4,
+    "fresh_minutes": 15,
+    "p95_ms": 2000,
+    "temporal": "alert.raised_at"
+  },
+  "delivery_release": {
+    "version": 1,
+    "owner": "Release engineering",
+    "intent": "Which deployments implemented this outcome?",
+    "types": [
+      "Outcome",
+      "Specification",
+      "Page",
+      "Service",
+      "Module",
+      "Deployment"
+    ],
+    "edges": [
+      "SPECIFIED_BY",
+      "DESIGNED_AS",
+      "SERVED_BY",
+      "IMPLEMENTED_BY",
+      "SHIPPED_IN"
+    ],
+    "max_hops": 5,
+    "fresh_minutes": 60,
+    "p95_ms": 2000,
+    "temporal": "as_of"
+  },
+  "delivery_impact": {
+    "version": 1,
+    "owner": "Operations team",
+    "intent": "Which incidents and business effects are linked to this outcome?",
+    "types": [
+      "Outcome",
+      "Specification",
+      "Page",
+      "Service",
+      "Module",
+      "Deployment",
+      "Incident",
+      "BusinessImpact"
+    ],
+    "edges": [
+      "SPECIFIED_BY",
+      "DESIGNED_AS",
+      "SERVED_BY",
+      "IMPLEMENTED_BY",
+      "SHIPPED_IN",
+      "LINKED_INCIDENT",
+      "HAS_IMPACT"
+    ],
+    "max_hops": 7,
+    "fresh_minutes": 60,
+    "p95_ms": 2000,
+    "temporal": "as_of"
+  }
+}
