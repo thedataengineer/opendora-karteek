@@ -18,11 +18,13 @@ import './DashboardComponent.css';
 
 export interface DashboardComponentProps {
   entityName?: string;
+  repository?: string;
   entityGroup?: string;
 }
 
 export const DashboardComponent = ({
   entityName,
+  repository,
   entityGroup,
 }: DashboardComponentProps) => {
   const [t] = useTranslation();
@@ -30,10 +32,11 @@ export const DashboardComponent = ({
   const theme = useTheme();
   return (
     <MetricContext.Provider
+      key={JSON.stringify([entityName, entityGroup, repository])}
       value={{
         aggregation: selectedTimeUnit,
         team: entityGroup,
-        project: entityName,
+        project: repository || entityName,
       }}
     >
       <Page themeId="tool">
@@ -154,6 +157,10 @@ export const EntityDashboardComponent = () => {
   const entityName = entity.metadata.name;
 
   return (
-    <DashboardComponent entityName={entityName} entityGroup={entityGroup} />
+    <DashboardComponent
+      entityName={entityName}
+      repository={entity.metadata.annotations?.['github.com/project-slug']}
+      entityGroup={entityGroup}
+    />
   );
 };

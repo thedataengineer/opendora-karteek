@@ -104,7 +104,10 @@ describe('DashboardComponent', () => {
 });
 
 describe('EntityDashboardComponent', () => {
-  function renderEntityDashboardComponent(relations?: EntityRelation[]) {
+  function renderEntityDashboardComponent(
+    relations?: EntityRelation[],
+    repository?: string,
+  ) {
     server.use(
       rest.get(metricUrl, (req, res, ctx) => {
         const params = req.url.searchParams;
@@ -134,6 +137,9 @@ describe('EntityDashboardComponent', () => {
           kind: 'entity-kind',
           metadata: {
             name: 'entity-name',
+            annotations: repository
+              ? { 'github.com/project-slug': repository }
+              : undefined,
           },
           relations: relations,
         }}
@@ -150,6 +156,13 @@ describe('EntityDashboardComponent', () => {
 
     expect(
       queryByText('entity-name_owner-name_weekly_df_average_first_key'),
+    ).toBeInTheDocument();
+  });
+
+  it('uses the catalog GitHub slug for unambiguous DevLake reads', async () => {
+    const view = await renderEntityDashboardComponent([], 'owner/entity-name');
+    expect(
+      view.getByText('owner/entity-name_null_weekly_df_average_first_key'),
     ).toBeInTheDocument();
   });
 
