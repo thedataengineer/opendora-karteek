@@ -115,6 +115,37 @@ citation labels are visible to authorized dashboard readers. Use opaque
 references suitable for that audience. Never include secrets or raw incident
 details. Exports retain aliases and refresh times for archive replay.
 
+## Explain and replay an answer
+
+Add `--explain` to a delivery query to see why it answered as it did. The
+default output is unchanged.
+
+```sh
+python3 semantic/skg.py export --feed semantic/delivery.example.json \
+  --snapshot semantic/spec_sprint.example.json > /tmp/opendora-delivery.json
+python3 semantic/skg.py query --component component:default/demo \
+  --feed semantic/delivery.example.json --ecl delivery_impact \
+  --anchor outcome:find-products --as-of 2026-06-10T10:00:00Z \
+  --explain --compare-archive /tmp/opendora-delivery.json --samples 100
+```
+
+| Status | Meaning |
+| --- | --- |
+| `linked_consequence` | A release reaches a recorded incident and business effect |
+| `linked_release` | A release is linked, for the `delivery_release` query |
+| `release_without_known_consequence` | A release is linked and no consequence was known by the cutoff. It may still have caused an incident |
+| `no_linked_release` | Nothing is linked for this component and cutoff |
+
+Each path lists its trace and ordered edges with source, confidence and
+effective and known times. Freshness is separate from the status. Invalid
+input stops the command. An anchor that is unknown, belongs to another
+component or was learned later gives the same `no_linked_release` answer.
+
+The example incident took effect at 08:00 UTC and was learned at 10:00, so it
+is absent at 09:59. `--compare-archive` replays the same question from an
+export and fails if any ID, citation or time differs. The traversal p95 and the
+graph size go to standard error. They exclude loading, network and rendering.
+
 ## Audit expected work
 
 A delivery feed holds only complete release paths, so counting its rows hides

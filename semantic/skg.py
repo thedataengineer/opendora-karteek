@@ -73,6 +73,8 @@ def main():
     parser.add_argument("--as-of")
     parser.add_argument("--archive", type=Path, help="Replay a previously exported graph")
     parser.add_argument("--version", type=int)
+    parser.add_argument("--explain", action="store_true", help="Add the evidence behind a delivery query")
+    parser.add_argument("--compare-archive", type=Path, help="Fail unless this archive replays the explanation")
     parser.add_argument("--crosswalk", type=Path, help="JSON array of typed, reviewed edges")
     parser.add_argument("--trusted-evidence", type=Path)
     parser.add_argument("--snapshot", type=Path, action="append")
@@ -84,6 +86,10 @@ def main():
         parser.error("--releases applies to publish")
     if not 1 <= args.samples <= 100 or (args.samples != 1 and args.command != "query"):
         parser.error("--samples must be between 1 and 100 for query")
+    if args.explain and (args.command != "query" or args.ecl not in ("delivery_release", "delivery_impact")):
+        parser.error("--explain applies to delivery queries")
+    if args.compare_archive and (not args.explain or args.archive):
+        parser.error("--compare-archive needs --explain and a current source")
     if args.command == "export" and (args.as_of or args.require_fresh):
         parser.error("export preserves the complete graph, use query for time filtering")
     if args.command == "publish" and args.as_of:
@@ -146,11 +152,21 @@ def main():
             for _ in range(args.samples):
                 started = perf_counter()
                 output = result.query(args.ecl, args.anchor, version=args.version,
-                                      as_of=args.as_of or now, component=args.component)
+                                      as_of=args.as_of or now, component=args.component, opaque=args.explain)
                 durations.append((perf_counter() - started) * 1000)
             p95 = sorted(durations)[ceil(0.95 * len(durations)) - 1]
             output["governance"].update(samples=args.samples, traversal_p95_ms=round(p95, 4),
                                         within_target=p95 <= CATALOG[args.ecl]["p95_ms"])
+            if args.explain:
+                request = dict(as_of=args.as_of or now, component=args.component, version=args.version)
+                output["explanation"] = delivery.explain(result, args.ecl, args.anchor, **request)
+                if args.compare_archive:
+                    replay = Graph.restore(follow_up.load(args.compare_archive))
+                    if delivery.explain(replay, args.ecl, args.anchor, **request) != output["explanation"]:
+                        raise ValueError("archive replay differs from the current source")
+                # The size covers every component and time, so it stays out of the answer.
+                print(f"p95 {p95:.4f} ms over {args.samples} samples, {len(result.nodes)} nodes, "
+                      f"{sum(map(len, result.edges.values()))} edges", file=sys.stderr)
             if args.require_fresh and output["governance"]["freshness"] != "fresh":
                 raise ValueError("ECL freshness target not met")
         else:

@@ -169,12 +169,48 @@ def explore(graph, entity, at):
                 "owner": view["owner"], "fresh_minutes": view["fresh_minutes"],
                 "nodes": [{"type": kind, "id": value} for kind, value in
                           zip(view["types"], [start] + [edge["to"] for edge in path])],
-                "steps": [{k: edge[k] for k in ("relation", "citation", "known_at", "confidence")}
+                "steps": [{k: edge[k] for k in ("relation", "citation", "valid_from", "known_at", "confidence")}
                           for edge in path],
             })
     refreshed = graph.refresh[entity]
-    return {"entity": entity, "refreshed_at": refreshed if instant(refreshed) <= instant(at) else None,
+    return {"entity": entity, "as_of": instant(at).isoformat(), "refreshed_at": refreshed if instant(refreshed) <= instant(at) else None,
             "paths": traces}
+
+
+SUMMARIES = {
+    "linked_consequence": "A release is linked to a recorded incident and business effect.",
+    "linked_release": "A release is linked to this outcome.",
+    "release_without_known_consequence": "A release is linked, with no consequence recorded by the cutoff. "
+                                         "This does not show the release was incident-free.",
+    "no_linked_release": "No release was linked to this outcome for this component by the cutoff.",
+}
+
+
+def explain(graph, name, anchor, *, as_of, component, version=None):
+    """Describe the evidence behind a delivery query, using the same traversal and cutoff."""
+    if name not in ("delivery_release", "delivery_impact"):
+        raise ValueError("explanations support the delivery queries")
+
+    def query(view):
+        return graph.query(view, anchor, as_of=as_of, component=component, opaque=True,
+                           version=version if view == name else None)
+
+    output = query(name)
+    found = [("linked_consequence" if name == "delivery_impact" else "linked_release", hit["path"])
+             for hit in output["results"]]
+    if name == "delivery_impact":
+        linked = {path[0]["trace"] for _, path in found}
+        found += [("release_without_known_consequence", hit["path"]) for hit in query("delivery_release")["results"]
+                  if hit["path"][0]["trace"] not in linked]
+    status = found[0][0] if found else "no_linked_release"
+    return {
+        "ecl": name, "version": output["version"], "component": graph.resolve(component), "anchor": anchor,
+        "as_of": output["as_of"], "status": status, "freshness": output["governance"]["freshness"],
+        "summary": SUMMARIES[status],
+        "paths": [{"trace": path[0]["trace"], "status": state, "edges": [
+            {k: edge[k] for k in ("from", "relation", "to", "citation", "confidence", "valid_from", "known_at")}
+            for edge in path]} for state, path in found],
+    }
 
 
 def require_fresh(view, at):

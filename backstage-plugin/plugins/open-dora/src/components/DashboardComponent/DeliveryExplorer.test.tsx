@@ -11,7 +11,7 @@ const config = {
   semanticReportsUrl: 'https://example.org/reports',
   semanticProject: 'demo',
 };
-const display = async (delivery = report.delivery, entityRef?: string) => {
+const display = async (delivery: unknown, entityRef?: string) => {
   server.use(
     rest.get('https://example.org/reports/demo.json', (_, res, ctx) =>
       res(ctx.json({ ...report, delivery })),
@@ -44,6 +44,34 @@ describe('Delivery paths', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText(/review\/42/)).not.toBeInTheDocument();
     expect(screen.getByText(/Source release\/43/)).toBeInTheDocument();
+  });
+  it('explains each path at the reporting cutoff', async () => {
+    await display(report.delivery);
+    const note = await screen.findByRole('note', { name: 'Path explanation' });
+    expect(note).toHaveTextContent(/does not show the release was incident-f/);
+    expect(note).not.toHaveTextContent('incident:42');
+    fireEvent.change(
+      screen.getByRole('combobox', { name: 'Component delivery' }),
+      { target: { value: '1' } },
+    );
+    expect(note).toHaveTextContent(
+      'linked to incident:42 and impact:search-unavailable. The last link took effect at 2026-06-10T08:00:00Z and was known at 2026-06-10T10:00:00Z.',
+    );
+  });
+  it('renders reports published before explanations', async () => {
+    const { as_of: _, ...older } = report.delivery;
+    await display({
+      ...older,
+      paths: older.paths.map(path => ({
+        ...path,
+        steps: path.steps.map(({ valid_from: __, ...step }) => step),
+      })),
+    });
+    expect(
+      await screen.findByText('Business impact explorer'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('note')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Effective/)).not.toBeInTheDocument();
   });
   it('recognizes fresh data', async () => {
     await display({

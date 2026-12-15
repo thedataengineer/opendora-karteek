@@ -171,6 +171,7 @@
   ],
   "delivery": {
     "entity": "component:default/demo",
+    "as_of": "2026-06-12T09:11:00+00:00",
     "refreshed_at": "2026-06-12T09:10:00Z",
     "paths": [
       {
@@ -209,30 +210,35 @@
           {
             "relation": "SPECIFIED_BY",
             "citation": "release/43",
+            "valid_from": "2026-06-12T09:00:00Z",
             "known_at": "2026-06-12T09:05:00Z",
             "confidence": 1
           },
           {
             "relation": "DESIGNED_AS",
             "citation": "release/43",
+            "valid_from": "2026-06-12T09:00:00Z",
             "known_at": "2026-06-12T09:05:00Z",
             "confidence": 1
           },
           {
             "relation": "SERVED_BY",
             "citation": "release/43",
+            "valid_from": "2026-06-12T09:00:00Z",
             "known_at": "2026-06-12T09:05:00Z",
             "confidence": 1
           },
           {
             "relation": "IMPLEMENTED_BY",
             "citation": "release/43",
+            "valid_from": "2026-06-12T09:00:00Z",
             "known_at": "2026-06-12T09:05:00Z",
             "confidence": 1
           },
           {
             "relation": "SHIPPED_IN",
             "citation": "release/43",
+            "valid_from": "2026-06-12T09:00:00Z",
             "known_at": "2026-06-12T09:05:00Z",
             "confidence": 1
           }
@@ -282,42 +288,49 @@
           {
             "relation": "SPECIFIED_BY",
             "citation": "release/42",
+            "valid_from": "2026-06-09T09:00:00Z",
             "known_at": "2026-06-09T09:03:00Z",
             "confidence": 1
           },
           {
             "relation": "DESIGNED_AS",
             "citation": "release/42",
+            "valid_from": "2026-06-09T09:00:00Z",
             "known_at": "2026-06-09T09:03:00Z",
             "confidence": 1
           },
           {
             "relation": "SERVED_BY",
             "citation": "release/42",
+            "valid_from": "2026-06-09T09:00:00Z",
             "known_at": "2026-06-09T09:03:00Z",
             "confidence": 1
           },
           {
             "relation": "IMPLEMENTED_BY",
             "citation": "release/42",
+            "valid_from": "2026-06-09T09:00:00Z",
             "known_at": "2026-06-09T09:03:00Z",
             "confidence": 1
           },
           {
             "relation": "SHIPPED_IN",
             "citation": "release/42",
+            "valid_from": "2026-06-09T09:00:00Z",
             "known_at": "2026-06-09T09:03:00Z",
             "confidence": 1
           },
           {
             "relation": "LINKED_INCIDENT",
             "citation": "review/42",
+            "valid_from": "2026-06-10T08:00:00Z",
             "known_at": "2026-06-10T10:00:00Z",
             "confidence": 1
           },
           {
             "relation": "HAS_IMPACT",
             "citation": "review/42",
+            "valid_from": "2026-06-10T08:00:00Z",
             "known_at": "2026-06-10T10:00:00Z",
             "confidence": 1
           }

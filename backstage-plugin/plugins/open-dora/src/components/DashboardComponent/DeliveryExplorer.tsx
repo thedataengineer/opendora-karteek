@@ -35,6 +35,7 @@ const pathSchema = z.object({
       citation: z.string().min(1),
       confidence: z.number().min(0).max(1),
       known_at: instant,
+      valid_from: instant.optional(),
     }),
   ),
 });
@@ -42,6 +43,7 @@ const pathSchema = z.object({
 export const deliverySchema = z
   .object({
     entity: z.string(),
+    as_of: instant.optional(),
     refreshed_at: instant,
     paths: z.array(pathSchema).max(500),
   })
@@ -59,6 +61,29 @@ export const deliverySchema = z
         ),
     ),
   );
+
+const PathExplanation = ({
+  path,
+  asOf,
+}: {
+  path: z.infer<typeof pathSchema>;
+  asOf: string;
+}) => {
+  const consequence = path.view === 'delivery_impact';
+  const last = path.steps[path.steps.length - 1];
+  return (
+    <Box mt={1} role="note" aria-label="Path explanation">
+      <Typography variant="body2">
+        As of {asOf}, {path.nodes[0].id} reached {path.nodes[5].id}
+        {consequence
+          ? ` and is linked to ${path.nodes[6].id} and ${path.nodes[7].id}.`
+          : '. No consequence was recorded by then, which does not show the release was incident-free.'}
+        {last.valid_from &&
+          ` The last link took effect at ${last.valid_from} and was known at ${last.known_at}.`}
+      </Typography>
+    </Box>
+  );
+};
 
 const EvidencePath = ({ path }: { path: z.infer<typeof pathSchema> }) => {
   const [selection, select] = useState(0);
@@ -113,8 +138,10 @@ const EvidencePath = ({ path }: { path: z.infer<typeof pathSchema> }) => {
           {path.nodes[selection + 1].id}
         </Typography>
         <Typography variant="body2">
-          Source {edge.citation} · Known {edge.known_at} · Confidence{' '}
-          {Math.round(edge.confidence * 100)}%
+          Source {edge.citation} ·{' '}
+          {edge.valid_from && `Effective ${edge.valid_from} · `}
+          Known {edge.known_at} · Confidence {Math.round(edge.confidence * 100)}
+          %
         </Typography>
       </Box>
       {path.view === 'delivery_release' && (
@@ -172,6 +199,7 @@ export const DeliveryExplorer = ({
           {path.fresh_minutes} min
         </Typography>
       </Box>
+      {delivery.as_of && <PathExplanation path={path} asOf={delivery.as_of} />}
       <EvidencePath key={index} path={path} />
     </Box>
   );

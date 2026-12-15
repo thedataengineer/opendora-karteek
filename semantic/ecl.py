@@ -79,14 +79,15 @@ class Graph:
             alias = alias.lower()
         return self.aliases.get(alias, alias)
 
-    def query(self, name, anchor, *, as_of, version=None, sprint_id=None, component=None):
+    def query(self, name, anchor, *, as_of, version=None, sprint_id=None, component=None, opaque=False):
         anchor = self.resolve(anchor) if CATALOG[name]["types"][0] == "Service" else anchor
         component = self.resolve(component)
         scoped = name in ("delivery_release", "delivery_impact")
         view = CATALOG[name]
         if version is not None and version != view["version"]:
             raise ValueError(f"unknown version of {name}")
-        if self.nodes.get(anchor) != view["types"][0]:
+        # An opaque query does not reveal whether an unlinked anchor exists elsewhere.
+        if not opaque and self.nodes.get(anchor) != view["types"][0]:
             raise ValueError(f"expected a known {view['types'][0]} ID")
         if scoped and component not in self.refresh:
             raise ValueError("delivery queries require a mapped --component")
