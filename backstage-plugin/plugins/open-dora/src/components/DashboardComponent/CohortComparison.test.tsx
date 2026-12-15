@@ -93,6 +93,28 @@ describe('Cohort comparison', () => {
     expect(screen.getByText(/customer impact is unknown/)).toBeInTheDocument();
   });
 
+  it('describes values without a recorded basis or reason', async () => {
+    const [first, ...others] = comparison.measures;
+    await display({
+      ...comparison,
+      measures: [
+        {
+          ...first,
+          unit: null,
+          baseline: { value: 2 },
+          comparison: { value: null },
+          change: null,
+          relative_pct: null,
+        },
+        ...others,
+      ],
+    });
+    await screen.findByText('Cohort comparison · demo-team');
+    expect(row('Request measures', /^Accepted specs/)).toHaveTextContent(
+      /person-hours2Unknown—$/,
+    );
+  });
+
   it('rejects a comparison for another component', async () => {
     await display({ ...comparison, component: 'component:other/demo' });
     expect(await screen.findByRole('alert')).toBeInTheDocument();

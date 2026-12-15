@@ -285,6 +285,17 @@ describe('Semantic Engineering', () => {
               { ...sprint, follow_up: followUp },
               { ...sprint, sprint: 'SS-1', follow_up: empty },
               { ...sprint, sprint: 'SS-0' },
+              {
+                ...sprint,
+                sprint: 'SS-complete',
+                follow_up: {
+                  ...followUp,
+                  eligible: 2,
+                  unknown: 0,
+                  confirmed_pct: 50,
+                  lower_bound: false,
+                },
+              },
             ],
           }),
         ),
@@ -304,6 +315,10 @@ describe('Semantic Engineering', () => {
     ).toBeInTheDocument();
     fireEvent.change(select, { target: { value: '2' } });
     expect(screen.queryByText(/Production follow-up/)).not.toBeInTheDocument();
+    fireEvent.change(select, { target: { value: '3' } });
+    expect(
+      screen.getByText('50% · 1/2 confirmed in production'),
+    ).toBeInTheDocument();
   });
 
   it('rejects malformed reports', async () => {
