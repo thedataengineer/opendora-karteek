@@ -1,0 +1,48 @@
+{
+  "owners": {
+    "functional": "OpenDORA maintainers",
+    "design": "Backstage plugin maintainers",
+    "architecture": "DevLake API maintainers (@duke-b, @MarcelVrolijk)",
+    "code": "DevLake API and Backstage plugin maintainers"
+  },
+  "architecture": {
+    "metric": "/dora/api/metric",
+    "benchmark": "/dora/api/benchmark",
+    "aggregations": ["weekly", "monthly", "quarterly"]
+  },
+  "metrics": {
+    "df": {
+      "definition": "Count successful production deployments per period and show the running average of those counts.",
+      "charts": {
+        "df_count": "deployment-frequency.labels.deployment_frequency",
+        "df_average": "deployment-frequency.labels.deployment_frequency_average"
+      },
+      "benchmarkAvailable": true,
+      "query": "deployment",
+      "sources": ["cicd_deployment_commits", "repos"],
+      "suffixes": {"df_count": "count", "df_average": "average"}
+    },
+    "mltc": {
+      "definition": "Report median pull request cycle time for merged changes grouped by deployment completion period.",
+      "charts": {"mltc": "lead-time.labels.median_lead_time_for_changes"},
+      "benchmarkAvailable": true,
+      "query": "mltc",
+      "sources": ["pull_requests", "project_pr_metrics", "cicd_deployment_commits"]
+    },
+    "cfr": {
+      "definition": "Divide production deployments linked to an incident by all eligible production deployments in the period.",
+      "charts": {"cfr": "failure-rate.labels.change_failure_rate"},
+      "benchmarkAvailable": false,
+      "query": "cfr",
+      "sources": ["cicd_deployment_commits", "project_issue_metrics", "issues"]
+    },
+    "mttr": {
+      "definition": "Show how long incidents take to resolve in hours, grouped by incident creation period.",
+      "charts": {"mttr": "recovery-time.labels.mean_time_to_recovery"},
+      "benchmarkAvailable": false,
+      "query": "mttr",
+      "sources": ["issues", "board_issues", "boards"],
+      "review": "The UI and OpenAPI say mean. The time series SQL selects a median using percent_rank. Agree on the statistic before changing either."
+    }
+  }
+}
