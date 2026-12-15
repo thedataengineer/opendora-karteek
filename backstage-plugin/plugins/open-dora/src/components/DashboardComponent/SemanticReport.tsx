@@ -4,11 +4,13 @@ import { Box, Button, Grid, TextField, Typography } from '@material-ui/core';
 import React, { useState } from 'react';
 import { useAsyncRetry } from 'react-use';
 import { z } from 'zod';
+import { DeliveryExplorer, deliverySchema } from './DeliveryExplorer';
 
 const count = z.number().int().nonnegative();
 const percent = z.number().min(0).max(100).nullable();
 const reportSchema = z.object({
   version: z.literal(1),
+  delivery: deliverySchema.optional(),
   project: z.string(),
   sprints: z.array(
     z.object({
@@ -186,6 +188,13 @@ const ProjectReport = ({
     );
     if (!result.ok) throw new Error('Report unavailable');
     const report = reportSchema.parse(await result.json());
+    const delivery = report.delivery;
+    if (
+      delivery &&
+      ((entityRef && delivery.entity !== entityRef) ||
+        report.sprints.some(row => row.context.anchor !== delivery.entity))
+    )
+      throw new Error('Unexpected delivery scope');
     if (report.project !== project) throw new Error('Unexpected project');
     if (
       entityRef &&
@@ -206,6 +215,7 @@ const ProjectReport = ({
           </Box>
         )}
         {value && <SprintResults sprints={value.sprints} />}
+        {value?.delivery && <DeliveryExplorer delivery={value.delivery} />}
       </InfoCard>
     </Box>
   );
