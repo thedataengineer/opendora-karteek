@@ -1,0 +1,30 @@
+{
+  "project": "demo",
+  "sprint": "SS-12",
+  "start": "2026-06-01T09:00:00Z",
+  "end": "2026-06-03T09:00:00Z",
+  "items": [
+    {
+      "id": "CR-1",
+      "selected": "2026-06-01T09:00:00Z",
+      "spec": "docs/CR-1.md",
+      "impact_report": "reports/CR-1.md",
+      "approvals": {"functional": "PO", "design": "UX", "architecture": "Architect", "code": "Lead"},
+      "handoff": "2026-06-01T15:00:00Z"
+    },
+    {
+      "id": "CR-2",
+      "selected": "2026-06-01T10:00:00Z",
+      "spec": "docs/CR-2.md",
+      "impact_report": "reports/CR-2.md",
+      "approvals": {"functional": "PO", "design": "UX", "architecture": "Architect", "code": "Lead"},
+      "handoff": "2026-06-02T12:00:00Z",
+      "returned": "2026-06-05T14:30:00Z"
+    },
+    {
+      "id": "CR-3",
+      "selected": "2026-06-01T11:00:00Z",
+      "spec": "docs/CR-3.md"
+    }
+  ]
+}
