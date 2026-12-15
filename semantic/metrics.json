@@ -21,7 +21,7 @@
         "code": "Engineering representative"
       },
       "files": {
-        "functional": ["semantic/sprints/README.md", "semantic/metrics.json", "semantic/checks.json", "semantic/ecl.json", "semantic/delivery.example.json", "semantic/follow_up.example.json", "semantic/inventory.example.json", "semantic/evidence.example.json"],
+        "functional": ["semantic/sprints/README.md", "semantic/metrics.json", "semantic/checks.json", "semantic/review_guidance.json", "semantic/ecl.json", "semantic/delivery.example.json", "semantic/follow_up.example.json", "semantic/inventory.example.json", "semantic/evidence.example.json"],
         "design": [
           "semantic/spec_sprint.py",
           "backstage-plugin/plugins/open-dora/src/components/DashboardComponent/DashboardComponent.tsx",
@@ -33,7 +33,7 @@
           "backstage-plugin/plugins/open-dora/testing/delivery-report.json"
         ],
         "architecture": ["semantic/spec_sprint.example.json", "semantic/follow_up.sprint.example.json", ".github/workflows/semantic.yaml", "backstage-plugin/plugins/open-dora/config.d.ts"],
-        "code": ["semantic/spec_sprint.py", "semantic/test_spec_sprint.py", "semantic/alignment.py", "semantic/test_alignment.py", "semantic/ecl.py", "semantic/skg.py", "semantic/test_ecl.py", "semantic/evidence.py", "semantic/test_integrity.py", "semantic/delivery.py", "semantic/test_delivery.py", "semantic/follow_up.py", "semantic/test_follow_up.py", "semantic/traceability.py", "semantic/test_traceability.py", "semantic/test_explain.py"]
+        "code": ["semantic/spec_sprint.py", "semantic/test_spec_sprint.py", "semantic/alignment.py", "semantic/test_alignment.py", "semantic/test_review_guidance.py", "semantic/ecl.py", "semantic/skg.py", "semantic/test_ecl.py", "semantic/evidence.py", "semantic/test_integrity.py", "semantic/delivery.py", "semantic/test_delivery.py", "semantic/follow_up.py", "semantic/test_follow_up.py", "semantic/traceability.py", "semantic/test_traceability.py", "semantic/test_explain.py"]
       }
     }
   },

@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "phases": {
+    "Inception": [
+      "INC-1",
+      "INC-2"
+    ],
+    "Construction": [
+      "CON-1",
+      "CON-2"
+    ],
+    "Operations": [
+      "OPS-1",
+      "OPS-2"
+    ]
+  },
+  "checks": {
+    "A01": {
+      "role": "Application security reviewer",
+      "artifact": "Test results showing cross-tenant and cross-role requests are denied on the server.",
+      "scope": "Each resource and route the sprint adds or changes.",
+      "exclusion": "No changed route, query or job reads or writes protected data."
+    },
+    "A02": {
+      "role": "Application security reviewer",
+      "artifact": "A reviewed production configuration diff with debug settings off and exposed ports listed.",
+      "scope": "Production settings and infrastructure in the sprint.",
+      "exclusion": "No configuration, image or infrastructure change ships."
+    },
+    "A03": {
+      "role": "Application security reviewer",
+      "artifact": "The lockfile diff, the source of each new package and a reviewer's decision on every open scan finding. A scan with no reviewer decision is not enough.",
+      "scope": "Direct and transitive dependencies, base images and build plugins changed in the sprint.",
+      "exclusion": "No dependency, image or build tool changed and the last review still covers the shipped lockfile."
+    },
+    "A04": {
+      "role": "Application security reviewer",
+      "artifact": "A data flow note naming sensitive fields, with transport and storage encryption test results.",
+      "scope": "Sensitive data the change stores or sends.",
+      "exclusion": "The reviewer confirms that no sensitive data is stored or sent."
+    },
+    "A05": {
+      "role": "Application security reviewer",
+      "artifact": "Tests that pass hostile input through each new query, command and rendered field.",
+      "scope": "Input that reaches a query, shell, template or page.",
+      "exclusion": "No changed code accepts external input."
+    },
+    "A06": {
+      "role": "Application security reviewer",
+      "artifact": "A threat model update with its accepted risks and linked security requirements.",
+      "scope": "New or changed user and data flows.",
+      "exclusion": "No flow, trust boundary or asset changed."
+    },
+    "A07": {
+      "role": "Application security reviewer",
+      "artifact": "Test results for sign-in, session expiry, sign-out and failed attempts.",
+      "scope": "Authentication and session code or settings.",
+      "exclusion": "Authentication is unchanged and supplied by a separately reviewed service."
+    },
+    "A08": {
+      "role": "Application security reviewer",
+      "artifact": "Build provenance showing that the deployed artifact matches the reviewed commit.",
+      "scope": "The build, signing and update path.",
+      "exclusion": "Nothing from the sprint is built or deployed."
+    },
+    "A09": {
+      "role": "Application security reviewer",
+      "artifact": "A test alert traced to its recipient and a log sample with no secrets in it.",
+      "scope": "Security events the change creates or affects.",
+      "exclusion": "The change adds no security event and leaves logging unchanged."
+    },
+    "A10": {
+      "role": "Application security reviewer",
+      "artifact": "Tests that force errors and timeouts and show that access stays denied and messages stay generic.",
+      "scope": "Failure paths in changed code.",
+      "exclusion": "No executable code changed."
+    },
+    "AML.M0004": {
+      "role": "AI security reviewer",
+      "artifact": "Configured request limits and a test showing that excess calls are refused.",
+      "scope": "Each model endpoint the project calls or serves.",
+      "exclusion": "The reviewer confirms that the project has no model endpoint."
+    },
+    "AML.M0005": {
+      "role": "AI security reviewer",
+      "artifact": "An access list for stored models and datasets with its review date.",
+      "scope": "Model files, training data, embeddings and prompts at rest.",
+      "exclusion": "The reviewer confirms that no model or dataset is stored."
+    },
+    "AML.M0019": {
+      "role": "AI security reviewer",
+      "artifact": "The production access policy and a test of a denied identity.",
+      "scope": "Production model endpoints and their data.",
+      "exclusion": "The reviewer confirms that no model runs in production."
+    },
+    "AML.M0020": {
+      "role": "AI security reviewer",
+      "artifact": "Test results for prompt injection, unsafe output and data disclosure.",
+      "scope": "Generative AI inputs and outputs.",
+      "exclusion": "The reviewer confirms that the project has no generative AI feature."
+    },
+    "AML.M0028": {
+      "role": "AI security reviewer",
+      "artifact": "The tool allowlist for each agent role with a test showing that an unlisted tool call is refused.",
+      "scope": "Every agent, its credentials and its tools, including coding agents with write access.",
+      "exclusion": "The reviewer confirms that no agent acts for the project."
+    },
+    "INC-1": {
+      "role": "Product Owner",
+      "artifact": "The dated approval of the requirements and acceptance criteria.",
+      "scope": "Every request selected for the sprint.",
+      "exclusion": "No requirement entered the sprint."
+    },
+    "INC-2": {
+      "role": "Architect",
+      "artifact": "The reviewed impact report, security risks and plan.",
+      "scope": "Every change planned in the sprint.",
+      "exclusion": "No change was planned."
+    },
+    "CON-1": {
+      "role": "Engineering representative",
+      "artifact": "Merged reviews linked to the approved request IDs.",
+      "scope": "Code produced for the sprint.",
+      "exclusion": "No code was produced."
+    },
+    "CON-2": {
+      "role": "Engineering representative",
+      "artifact": "Build, functional and security test results for the released commit.",
+      "scope": "The commit proposed for release.",
+      "exclusion": "No build was produced."
+    },
+    "OPS-1": {
+      "role": "Release manager",
+      "artifact": "The release approval and a rehearsed rollback result.",
+      "scope": "The release containing the sprint's work.",
+      "exclusion": "Nothing was released."
+    },
+    "OPS-2": {
+      "role": "Operations lead",
+      "artifact": "A monitoring check after release and the follow-up recorded for its findings.",
+      "scope": "The running service after the release.",
+      "exclusion": "Nothing is running in production."
+    }
+  }
+}

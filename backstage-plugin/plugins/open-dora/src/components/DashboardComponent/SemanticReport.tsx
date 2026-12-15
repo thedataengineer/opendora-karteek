@@ -6,6 +6,7 @@ import { useAsyncRetry } from 'react-use';
 import { z } from 'zod';
 import { DeliveryExplorer, deliverySchema } from './DeliveryExplorer';
 import { DeliveryFollowUp, followUpSchema } from './DeliveryFollowUp';
+import { LifecyclePhases, actionSchema, phaseSchema } from './ReviewGuidance';
 
 const count = z.number().int().nonnegative();
 const percent = z.number().min(0).max(100).nullable();
@@ -38,6 +39,8 @@ const reportSchema = z.object({
         .array(
           z.object({
             name: z.string(),
+            actions: z.array(actionSchema).default([]),
+            phases: z.array(phaseSchema).optional(),
             score: percent,
             applicable: count,
             counts: z.object({
@@ -133,6 +136,12 @@ const SprintResults = ({
                 {group.counts.fail} failed · {group.counts.missing} missing ·{' '}
                 {group.counts.na} excluded
               </Typography>
+              {group.name.startsWith('AI-DLC') && (
+                <LifecyclePhases
+                  phases={group.phases}
+                  actions={group.actions}
+                />
+              )}
               <details>
                 <summary style={{ cursor: 'pointer' }}>Review checks</summary>
                 {group.checks.map(check => (

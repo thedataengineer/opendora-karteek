@@ -160,6 +160,83 @@ describe('Semantic Engineering', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
   });
 
+  it('shows AI-DLC evidence by lifecycle phase', async () => {
+    const phase = (name: string, id: string, rest_: object) => ({
+      name,
+      check_ids: [id],
+      ...rest_,
+    });
+    const lifecycle = {
+      ...group,
+      name: 'AI-DLC (local practices)',
+      score: 60,
+      applicable: 5,
+      counts: { pass: 3, fail: 1, missing: 1, na: 1 },
+      actions: [
+        { id: 'CON-2', status: 'fail', role: 'Engineer', artifact: 'Results' },
+        { id: 'OPS-1', status: 'missing', role: 'Release', artifact: 'Plan' },
+      ],
+      phases: [
+        phase('Inception', 'INC-1', {
+          score: 100,
+          applicable: 2,
+          counts: { pass: 2, fail: 0, missing: 0, na: 0 },
+        }),
+        phase('Construction', 'CON-2', {
+          score: 50,
+          applicable: 2,
+          counts: { pass: 1, fail: 1, missing: 0, na: 0 },
+        }),
+        phase('Operations', 'OPS-1', {
+          score: 0,
+          applicable: 1,
+          counts: { pass: 0, fail: 0, missing: 1, na: 1 },
+        }),
+        phase('Excluded', 'OPS-2', {
+          score: null,
+          applicable: 0,
+          counts: { pass: 0, fail: 0, missing: 0, na: 1 },
+        }),
+      ],
+    };
+    server.use(
+      rest.get(endpoint, (_, res, ctx) =>
+        res(
+          ctx.json({
+            ...report,
+            sprints: [
+              {
+                ...sprint,
+                alignment: [...sprint.alignment.slice(0, 2), lifecycle],
+              },
+              { ...sprint, sprint: 'SS-1' },
+            ],
+          }),
+        ),
+      ),
+    );
+    await renderComponentWithApis(<SemanticReport />, config);
+    expect(await screen.findByText('60% · 3/5 passed')).toBeInTheDocument();
+    expect(
+      screen.getByText('Inception · 100% · 2/2 passed'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('group', { name: 'Construction' }),
+    ).toHaveTextContent(
+      'Construction · 50% · 1/2 passed1 failed · 0 missing or unverified · 0 excludedCON-2 · Failed Engineer: Results',
+    );
+    expect(screen.getByRole('group', { name: 'Operations' })).toHaveTextContent(
+      'OPS-1 · Needs evidence Release: Plan',
+    );
+    expect(screen.getByText('Excluded · N/A · 0/0 passed')).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('combobox', { name: 'Spec Sprint' }), {
+      target: { value: '1' },
+    });
+    expect(
+      screen.getByText('Phase breakdown unavailable in this report.'),
+    ).toBeInTheDocument();
+  });
+
   it('shows production follow-up apart from productivity', async () => {
     const followUp = {
       window_days: 14,

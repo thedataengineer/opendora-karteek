@@ -172,6 +172,19 @@ score is undefined. A completely unreviewed group scores zero with all
 checks marked missing. Inspect individual failures regardless of the score.
 Scores have no effect on the productivity numerator and do not block merges.
 
+### Lifecycle phases
+
+The report splits the six AI-DLC checks into inception (`INC-1`, `INC-2`),
+construction (`CON-1`, `CON-2`) and operations (`OPS-1`, `OPS-2`). Each phase
+uses the alignment rule above on its own checks, and the overall score uses
+all applicable checks rather than an average of phases. For example, pass and
+pass, pass and fail, then missing and excluded give 100%, 50% and 0%, with 3/5
+or 60% overall. A phase with every check excluded has no score.
+
+[review_guidance.json](../review_guidance.json) holds the phases and, for each
+check, the reviewer role and the evidence that would settle it. It is versioned
+and must cover the check catalog exactly. The phase view is advisory.
+
 Set `entity_ref` to the canonical Backstage component reference and
 `recorded_at` to the observation time for [SKG queries](../SKG.md).
 

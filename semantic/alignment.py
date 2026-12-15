@@ -9,6 +9,41 @@ else:
     from ecl import Graph, add_sprint
 
 CHECKS = json.loads(Path(__file__).with_name("checks.json").read_text(encoding="utf-8"))
+GUIDANCE = json.loads(Path(__file__).with_name("review_guidance.json").read_text(encoding="utf-8"))
+
+
+def validate_guidance(guidance, checks):
+    """Every check needs reviewer guidance, and the phases must cover one group exactly once."""
+    if guidance["version"] != 1:
+        raise ValueError("unknown review guidance version")
+    known = {code for group in checks.values() for code in group}
+    if set(guidance["checks"]) != known:
+        raise ValueError("review guidance does not match the check catalog")
+    for entry in guidance["checks"].values():
+        if set(entry) != {"role", "artifact", "scope", "exclusion"} or not all(
+                isinstance(value, str) and value.strip() for value in entry.values()):
+            raise ValueError("incomplete review guidance")
+    members = [code for codes in guidance["phases"].values() for code in codes]
+    if sorted(members) not in [sorted(group) for group in checks.values()]:
+        raise ValueError("lifecycle phases must cover one check group exactly once")
+
+
+validate_guidance(GUIDANCE, CHECKS)
+PHASE_CHECKS = {code for codes in GUIDANCE["phases"].values() for code in codes}
+
+
+def tally(outcomes):
+    counts = {s: sum(o["status"] == s for o in outcomes) for s in ("pass", "fail", "missing", "na")}
+    applicable = len(outcomes) - counts["na"]
+    return {"counts": counts, "applicable": applicable,
+            "score": round(100 * counts["pass"] / applicable, 1) if applicable else None}
+
+
+def next_actions(outcomes):
+    """List what a reviewer needs next, recorded failures first."""
+    return [{"id": o["id"], "status": o["status"],
+             **{k: GUIDANCE["checks"][o["id"]][k] for k in ("role", "artifact")}}
+            for status in ("fail", "missing") for o in outcomes if o["status"] == status]
 
 
 def alignment(reviews, verified=frozenset()):
@@ -40,14 +75,12 @@ def alignment(reviews, verified=frozenset()):
                 if status != "fail" and code not in verified:
                     status = "missing"
             outcomes.append({"id": code, "description": description, "status": status})
-        counts = {s: sum(o["status"] == s for o in outcomes)
-                  for s in ("pass", "fail", "missing", "na")}
-        applicable = len(checks) - counts["na"]
-        groups.append({
-            "name": name, "counts": counts, "applicable": applicable,
-            "score": round(100 * counts["pass"] / applicable, 1) if applicable else None,
-            "checks": outcomes,
-        })
+        group = {"name": name, **tally(outcomes), "checks": outcomes, "actions": next_actions(outcomes)}
+        if checks.keys() == PHASE_CHECKS:
+            group["phases"] = [
+                {"name": phase, "check_ids": codes, **tally([o for o in outcomes if o["id"] in codes])}
+                for phase, codes in GUIDANCE["phases"].items()]
+        groups.append(group)
     return groups
 
 
@@ -67,6 +100,20 @@ def alignment_table(rows):
             yield (f"| {row['project']} | {row['sprint']} | {group['name']} | {score} | "
                    f"{counts['pass']}/{group['applicable']} | {failed or '—'} | "
                    f"{counts['missing']} | {counts['na']} |")
+    for row in rows:
+        yield ""
+        yield f"#### AI-DLC phases · {row['project']} / {row['sprint']}"
+        yield ""
+        yield "| Phase | Alignment | Passed | Failed | Missing | N/A | Evidence needed next |"
+        yield "|---|---:|---:|---:|---:|---:|---|"
+        for group in row["alignment"]:
+            for phase in group.get("phases", []):
+                counts = phase["counts"]
+                score = "—" if phase["score"] is None else f"{phase['score']}%"
+                needed = " ".join(f"{a['id']}: {a['artifact']}" for a in group["actions"]
+                                  if a["id"] in phase["check_ids"])
+                yield (f"| {phase['name']} | {score} | {counts['pass']}/{phase['applicable']} | {counts['fail']} | "
+                       f"{counts['missing']} | {counts['na']} | {needed or '—'} |")
 
 
 def write_backstage(directory, rows, deliveries=None):

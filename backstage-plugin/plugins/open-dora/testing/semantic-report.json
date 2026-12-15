@@ -76,6 +76,68 @@
               "description": "Verify failures preserve access restrictions and avoid sensitive error detail.",
               "status": "missing"
             }
+          ],
+          "actions": [
+            {
+              "id": "A03",
+              "status": "fail",
+              "role": "Application security reviewer",
+              "artifact": "The lockfile diff, the source of each new package and a reviewer's decision on every open scan finding. A scan with no reviewer decision is not enough."
+            },
+            {
+              "id": "A01",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Test results showing cross-tenant and cross-role requests are denied on the server."
+            },
+            {
+              "id": "A02",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A reviewed production configuration diff with debug settings off and exposed ports listed."
+            },
+            {
+              "id": "A04",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A data flow note naming sensitive fields, with transport and storage encryption test results."
+            },
+            {
+              "id": "A05",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Tests that pass hostile input through each new query, command and rendered field."
+            },
+            {
+              "id": "A06",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A threat model update with its accepted risks and linked security requirements."
+            },
+            {
+              "id": "A07",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Test results for sign-in, session expiry, sign-out and failed attempts."
+            },
+            {
+              "id": "A08",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Build provenance showing that the deployed artifact matches the reviewed commit."
+            },
+            {
+              "id": "A09",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "A test alert traced to its recipient and a log sample with no secrets in it."
+            },
+            {
+              "id": "A10",
+              "status": "missing",
+              "role": "Application security reviewer",
+              "artifact": "Tests that force errors and timeouts and show that access stays denied and messages stay generic."
+            }
           ]
         },
         {
@@ -113,6 +175,38 @@
               "id": "AML.M0028",
               "description": "Check that each agent can use only the tools required by its role.",
               "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "AML.M0004",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "Configured request limits and a test showing that excess calls are refused."
+            },
+            {
+              "id": "AML.M0005",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "An access list for stored models and datasets with its review date."
+            },
+            {
+              "id": "AML.M0019",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "The production access policy and a test of a denied identity."
+            },
+            {
+              "id": "AML.M0020",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "Test results for prompt injection, unsafe output and data disclosure."
+            },
+            {
+              "id": "AML.M0028",
+              "status": "missing",
+              "role": "AI security reviewer",
+              "artifact": "The tool allowlist for each agent role with a test showing that an unlisted tool call is refused."
             }
           ]
         },
@@ -156,6 +250,82 @@
               "id": "OPS-2",
               "description": "Operations \u00b7 Verify monitoring and follow-up on operational feedback.",
               "status": "missing"
+            }
+          ],
+          "actions": [
+            {
+              "id": "INC-1",
+              "status": "missing",
+              "role": "Product Owner",
+              "artifact": "The dated approval of the requirements and acceptance criteria."
+            },
+            {
+              "id": "INC-2",
+              "status": "missing",
+              "role": "Architect",
+              "artifact": "The reviewed impact report, security risks and plan."
+            },
+            {
+              "id": "CON-1",
+              "status": "missing",
+              "role": "Engineering representative",
+              "artifact": "Merged reviews linked to the approved request IDs."
+            },
+            {
+              "id": "CON-2",
+              "status": "missing",
+              "role": "Engineering representative",
+              "artifact": "Build, functional and security test results for the released commit."
+            },
+            {
+              "id": "OPS-1",
+              "status": "missing",
+              "role": "Release manager",
+              "artifact": "The release approval and a rehearsed rollback result."
+            },
+            {
+              "id": "OPS-2",
+              "status": "missing",
+              "role": "Operations lead",
+              "artifact": "A monitoring check after release and the follow-up recorded for its findings."
+            }
+          ],
+          "phases": [
+            {
+              "name": "Inception",
+              "check_ids": ["INC-1", "INC-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            },
+            {
+              "name": "Construction",
+              "check_ids": ["CON-1", "CON-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
+            },
+            {
+              "name": "Operations",
+              "check_ids": ["OPS-1", "OPS-2"],
+              "counts": {
+                "pass": 0,
+                "fail": 0,
+                "missing": 2,
+                "na": 0
+              },
+              "applicable": 2,
+              "score": 0.0
             }
           ]
         }
