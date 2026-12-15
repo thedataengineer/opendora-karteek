@@ -100,6 +100,11 @@ class CompareTest(unittest.TestCase):
         self.config["outcomes"][0]["evidence"] = None
         self.assertIsNone(self.run_compare()["outcomes"][0]["baseline"])
 
+    def test_unreviewed_cohort_has_no_alignment_change(self):
+        review = self.measures()["review_1"]
+        self.assertEqual((review["baseline"]["value"], review["baseline"]["missing"], review["change"]),
+                         (0, "no verified decisions", None))
+
     def test_incomparable_cohorts_are_explained(self):
         self.assertEqual((self.run_compare()["comparable"], self.run_compare()["reasons"]), (True, []))
         self.config["comparison"]["work_mix"] = {"defect": 8}

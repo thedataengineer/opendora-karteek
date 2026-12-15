@@ -103,6 +103,9 @@ def review(name):
         groups = [g for r in cohort["rows"] for g in r["alignment"] if g["name"] == name]
         result = ratio(sum(g["counts"]["pass"] for g in groups), sum(g["applicable"] for g in groups), 100)
         result["verified_decisions"] = sum(g["verified_decisions"] for g in groups)
+        # Reviewing for the first time is not an improvement, so an unreviewed cohort has no change.
+        if result["value"] is not None and not result["verified_decisions"]:
+            result["missing"] = "no verified decisions"
         return result
     return measure
 

@@ -47,6 +47,10 @@ describe('Cohort comparison', () => {
     expect(row('Business outcomes', /^support-contacts/)).toHaveTextContent(
       'UnknownUnknown— · unknown',
     );
+    expect(row('Request measures', /^OWASP/)).toHaveTextContent(
+      '0 (0/20), no verified decisions0 (0/10), no verified decisions—',
+    );
+    expect(screen.getByText(/1 sprint, 8 requests/)).toBeInTheDocument();
     expect(screen.queryByRole('note')).not.toBeInTheDocument();
   });
 

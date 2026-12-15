@@ -1280,17 +1280,17 @@
           "value": 0.0,
           "numerator": 0,
           "denominator": 20,
-          "missing": null,
+          "missing": "no verified decisions",
           "verified_decisions": 0
         },
         "comparison": {
           "value": 0.0,
           "numerator": 0,
           "denominator": 10,
-          "missing": null,
+          "missing": "no verified decisions",
           "verified_decisions": 0
         },
-        "change": 0.0,
+        "change": null,
         "relative_pct": null
       },
       {
@@ -1301,17 +1301,17 @@
           "value": 0.0,
           "numerator": 0,
           "denominator": 10,
-          "missing": null,
+          "missing": "no verified decisions",
           "verified_decisions": 0
         },
         "comparison": {
           "value": 0.0,
           "numerator": 0,
           "denominator": 5,
-          "missing": null,
+          "missing": "no verified decisions",
           "verified_decisions": 0
         },
-        "change": 0.0,
+        "change": null,
         "relative_pct": null
       },
       {
@@ -1322,17 +1322,17 @@
           "value": 0.0,
           "numerator": 0,
           "denominator": 12,
-          "missing": null,
+          "missing": "no verified decisions",
           "verified_decisions": 0
         },
         "comparison": {
           "value": 0.0,
           "numerator": 0,
           "denominator": 6,
-          "missing": null,
+          "missing": "no verified decisions",
           "verified_decisions": 0
         },
-        "change": 0.0,
+        "change": null,
         "relative_pct": null
       }
     ],

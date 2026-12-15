@@ -103,7 +103,8 @@ python3 semantic/compare.py $E/comparison.json $E/ss-31.json $E/ss-32.json \
   requests. Sprint medians and percentages are never averaged.
 - **Gaps.** A pending decision or missing hours blanks the affected rate and its
   change. A delivery share with unknown requests is a lower bound, so its
-  change is withheld. Shares change in percentage points. A zero baseline has
+  change is withheld. So is the alignment change of a cohort with no verified
+  decisions, because a first review is not an improvement. Shares change in percentage points. A zero baseline has
   no relative change.
 - **Comparability.** The report flags pending decisions, an incomplete follow-up
   window and work mix shares that differ by more than 20 percentage points.

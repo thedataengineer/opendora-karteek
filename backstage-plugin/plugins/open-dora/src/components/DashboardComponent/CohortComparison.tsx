@@ -77,6 +77,14 @@ const describe = (side: Side) => {
   return `${side.value}${basis}${side.missing ? `, ${side.missing}` : ''}`;
 };
 
+const unitSuffix: Record<string, string> = {
+  percent: ' (%)',
+  hours: ' (hours)',
+};
+
+const plural = (value: number, noun: string) =>
+  `${value} ${noun}${value === 1 ? '' : 's'}`;
+
 const signed = (value: number) => `${value > 0 ? '+' : ''}${value}`;
 
 const describeChange = (
@@ -136,9 +144,13 @@ export const CohortComparison = ({
         {[baseline, comparison]
           .map(
             cohort =>
-              `${cohort.start.slice(0, 10)} – ${cohort.end.slice(0, 10)}, ${
-                cohort.sprints
-              } sprints, ${cohort.selected} requests`,
+              `${cohort.start.slice(0, 10)} – ${cohort.end.slice(
+                0,
+                10,
+              )}, ${plural(cohort.sprints, 'sprint')}, ${plural(
+                cohort.selected,
+                'request',
+              )}`,
           )
           .join(' compared with ')}
         {` · ${data.follow_up_days}-day follow-up, evidence to ${data.cutoff}`}
@@ -153,7 +165,7 @@ export const CohortComparison = ({
       <ComparisonTable
         title="Request measures"
         rows={data.measures.map(row => [
-          row.unit === 'percent' ? `${row.label} (%)` : row.label,
+          `${row.label}${unitSuffix[row.unit ?? ''] ?? ''}`,
           describe(row.baseline),
           describe(row.comparison),
           describeChange(row.change, row.unit, row.relative_pct),
