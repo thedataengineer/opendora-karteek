@@ -1,3 +1,4 @@
+import { configApiRef, fetchApiRef } from '@backstage/core-plugin-api';
 import { ApiProvider } from '@backstage/core-app-api';
 import {
   MockConfigApi,
@@ -13,15 +14,19 @@ import {
 import { server } from '../src/setupTests';
 import { baseUrl } from './mswHandlers';
 
-export async function renderComponentWithApis(component: JSX.Element) {
+export async function renderComponentWithApis(
+  component: JSX.Element,
+  config: Record<string, string> = {},
+) {
   const mockConfig = new MockConfigApi({
-    'open-dora': { apiBaseUrl: baseUrl },
+    'open-dora': { apiBaseUrl: baseUrl, ...config },
   });
 
-  const apiRegistry = TestApiRegistry.from([
-    doraDataServiceApiRef,
-    new DoraDataService({ configApi: mockConfig }),
-  ]);
+  const apiRegistry = TestApiRegistry.from(
+    [configApiRef, mockConfig],
+    [fetchApiRef, { fetch }],
+    [doraDataServiceApiRef, new DoraDataService({ configApi: mockConfig })],
+  );
 
   return await renderInTestApp(
     <ApiProvider apis={apiRegistry}>{component}</ApiProvider>,

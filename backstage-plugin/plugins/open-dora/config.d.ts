@@ -5,5 +5,9 @@ export interface Config {
      * @visibility frontend
      */
     apiBaseUrl: string;
+    /** @visibility frontend */
+    semanticReportsUrl?: string;
+    /** @visibility frontend */
+    semanticProject?: string;
   };
 }

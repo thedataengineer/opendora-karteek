@@ -14,18 +14,23 @@ import { DropdownComponent } from '../DropdownComponent/DropdownComponent';
 import { BenchmarkGridItem } from './BenchmarkGridItem';
 import { ChartGridItem } from './ChartGridItem';
 import { useTheme } from '@mui/material/styles';
+import { SemanticReport } from './SemanticReport';
 import './DashboardComponent.css';
 
 export interface DashboardComponentProps {
   entityName?: string;
   repository?: string;
   entityGroup?: string;
+  semanticProject?: string;
+  entityRef?: string;
 }
 
 export const DashboardComponent = ({
   entityName,
   repository,
   entityGroup,
+  semanticProject,
+  entityRef,
 }: DashboardComponentProps) => {
   const [t] = useTranslation();
   const [selectedTimeUnit, setSelectedTimeUnit] = React.useState('weekly');
@@ -47,6 +52,10 @@ export const DashboardComponent = ({
           <SupportButton>Plugin for displaying DORA Metrics</SupportButton>
         </Header>
         <Content>
+          <SemanticReport
+            entityRef={entityRef}
+            project={semanticProject ?? entityName}
+          />
           <Box
             sx={{
               display: 'flex',
@@ -160,7 +169,13 @@ export const EntityDashboardComponent = () => {
     <DashboardComponent
       entityName={entityName}
       repository={entity.metadata.annotations?.['github.com/project-slug']}
+      entityRef={`${entity.kind}:${
+        entity.metadata.namespace ?? 'default'
+      }/${entityName}`.toLowerCase()}
       entityGroup={entityGroup}
+      semanticProject={
+        entity.metadata.annotations?.['opendora.io/semantic-project']
+      }
     />
   );
 };
