@@ -1,57 +1,29 @@
-
-WITH RECURSIVE calendar_quarters AS (
-    SELECT
-        DATE_ADD(
-            MAKEDATE(YEAR(FROM_UNIXTIME(:from)), 1),
-            INTERVAL QUARTER(FROM_UNIXTIME(:from)) -1 QUARTER
-        ) AS quarter_date
-    UNION
-    ALL
-    SELECT
-        DATE_ADD(quarter_date, INTERVAL 1 QUARTER)
-    FROM
-        calendar_quarters
-    WHERE
-        quarter_date < FROM_UNIXTIME(:to)
-),  _incidents AS (
-    SELECT
-      DISTINCT i.id,
-        i.created_date AS quarter,
-        cast(lead_time_minutes AS signed) AS lead_time_minutes
-    FROM
-        issues i
-      JOIN board_issues bi ON i.id = bi.issue_id
-      JOIN boards b ON bi.board_id = b.id
-      JOIN project_mapping pm ON b.id = pm.row_id AND pm.`table` = 'boards'
-    WHERE
-        (
-            :project = ""
-            OR LOWER(repos.name) LIKE CONCAT('%/', LOWER(:project))
-        )
-        AND i.type = 'INCIDENT'
-        AND i.lead_time_minutes IS NOT NULL
+WITH RECURSIVE periods AS (
+    SELECT DATE_ADD(MAKEDATE(YEAR(FROM_UNIXTIME(:from)), 1), INTERVAL (QUARTER(FROM_UNIXTIME(:from)) - 1) QUARTER) AS bucket
+    UNION ALL
+    SELECT DATE_ADD(bucket, INTERVAL 1 QUARTER) FROM periods
+    WHERE DATE_ADD(bucket, INTERVAL 1 QUARTER) <= FROM_UNIXTIME(:to)
 ),
-
-_find_median_mttr_each_quarter_ranks as(
-    SELECT *, percent_rank() OVER(PARTITION BY quarter ORDER BY lead_time_minutes) AS ranks
-    FROM _incidents
+incidents AS (
+    SELECT DISTINCT i.id, i.created_date, i.lead_time_minutes
+    FROM issues i
+    JOIN board_issues bi ON i.id = bi.issue_id
+    JOIN boards b ON b.id = bi.board_id
+    JOIN project_mapping pm ON pm.row_id = b.id AND pm.`table` = 'boards'
+    WHERE i.type = 'INCIDENT' AND i.lead_time_minutes IS NOT NULL
+      AND i.created_date BETWEEN FROM_UNIXTIME(:from) AND FROM_UNIXTIME(:to)
+      AND (:project = '' OR EXISTS (
+          SELECT 1 FROM project_mapping mapping
+          JOIN repos ON repos.id = mapping.row_id
+          WHERE mapping.`table` = 'repos' AND mapping.project_name = pm.project_name
+            AND LOWER(IF(INSTR(:project, '/') > 0, repos.name, SUBSTRING_INDEX(repos.name, '/', -1))) = LOWER(:project)
+      ))
 ),
-
-_mttr as(
-    SELECT quarter, max(lead_time_minutes) AS median_time_to_resolve
-    FROM _find_median_mttr_each_quarter_ranks
-    WHERE ranks <= 0.5
-    GROUP BY quarter
+totals AS (
+    SELECT DATE_ADD(MAKEDATE(YEAR(created_date), 1), INTERVAL (QUARTER(created_date) - 1) QUARTER) AS bucket, AVG(lead_time_minutes) / 60 AS value
+    FROM incidents
+    GROUP BY 1
 )
-
-SELECT 
-    cq.quarter_date AS data_key,
-    CASE 
-        WHEN m.median_time_to_resolve IS NULL THEN 0 
-        ELSE m.median_time_to_resolve/60 
-    END AS data_value
-FROM 
-        calendar_quarters cq
-    LEFT JOIN _mttr m ON cq.quarter_date = m.quarter
-    ORDER BY
-        cq.quarter_date DESC
+SELECT DATE_FORMAT(p.bucket, '%Y-%m-%d') AS data_key, COALESCE(t.value, 0) AS data_value
+FROM periods p LEFT JOIN totals t ON t.bucket = p.bucket
+ORDER BY p.bucket DESC

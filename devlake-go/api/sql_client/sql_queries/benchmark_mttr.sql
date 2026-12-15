@@ -1,44 +1,27 @@
-WITH _incidents AS (
-    SELECT
-      DISTINCT i.id,
-        cast(lead_time_minutes AS signed) AS lead_time_minutes
-    FROM
-        issues i
-      JOIN board_issues bi ON i.id = bi.issue_id
-      JOIN boards b ON bi.board_id = b.id
-      JOIN project_mapping pm ON b.id = pm.row_id AND pm.`table` = 'boards'
-    WHERE
-        (
-            :project = ""
-            OR LOWER(repos.name) LIKE CONCAT('%/', LOWER(:project))
-        )
-        AND i.type = 'INCIDENT'
-        AND i.created_date BETWEEN FROM_UNIXTIME(:from)
-        AND FROM_UNIXTIME(:to)
+WITH incidents AS (
+    SELECT DISTINCT i.id, i.created_date, i.lead_time_minutes
+    FROM issues i
+    JOIN board_issues bi ON i.id = bi.issue_id
+    JOIN boards b ON b.id = bi.board_id
+    JOIN project_mapping pm ON pm.row_id = b.id AND pm.`table` = 'boards'
+    WHERE i.type = 'INCIDENT' AND i.lead_time_minutes IS NOT NULL
+      AND i.created_date BETWEEN FROM_UNIXTIME(:from) AND FROM_UNIXTIME(:to)
+      AND (:project = '' OR EXISTS (
+          SELECT 1 FROM project_mapping mapping
+          JOIN repos ON repos.id = mapping.row_id
+          WHERE mapping.`table` = 'repos' AND mapping.project_name = pm.project_name
+            AND LOWER(IF(INSTR(:project, '/') > 0, repos.name, SUBSTRING_INDEX(repos.name, '/', -1))) = LOWER(:project)
+      ))
 ),
-
-_median_mttr_ranks as(
-    SELECT *, percent_rank() OVER(ORDER BY lead_time_minutes) AS ranks
-    FROM _incidents
-),
-
-_median_mttr as(
-    SELECT max(lead_time_minutes) as median_time_to_resolve
-    FROM _median_mttr_ranks
-    WHERE ranks <= 0.5
+summary AS (
+    SELECT AVG(lead_time_minutes) / 60 AS measurement FROM incidents
 )
-
-SELECT 
-    CASE
-        WHEN median_time_to_resolve < 60 THEN "elite"
-        WHEN median_time_to_resolve < 24 * 60 THEN "high"
-        WHEN median_time_to_resolve < 7 * 24 * 60 THEN "medium"
-        WHEN median_time_to_resolve >= 7 * 24 * 60 THEN "low"
-        ELSE "na-incidents"
-        END AS data_key,
-    CASE
-        WHEN median_time_to_resolve > 0 THEN round(median_time_to_resolve/60,1)
-        ELSE ""
-        END AS data_value
-    FROM 
-        _median_mttr
+SELECT CASE
+           WHEN measurement IS NULL THEN 'na-incidents'
+           WHEN measurement < 1 THEN 'elite'
+           WHEN measurement < 24 THEN 'high'
+           WHEN measurement < 168 THEN 'medium'
+           ELSE 'low'
+       END AS data_key,
+       COALESCE(CAST(ROUND(measurement, 1) AS CHAR), '') AS data_value
+FROM summary
