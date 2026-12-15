@@ -86,6 +86,18 @@ describe('Semantic Engineering', () => {
     expect(screen.getByText('0% · 0/5 passed')).toBeInTheDocument();
     expect(screen.getByText('0% · 0/6 passed')).toBeInTheDocument();
     expect(screen.getByText(/reviews\/A03/)).toBeInTheDocument();
+    expect(
+      screen.getByText('0/10 decisions independently verified'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Review actions (10)')).toBeInTheDocument();
+    const failed = screen.getByText('A03 · Failed', {
+      selector: 'summary ~ p strong',
+    });
+    const missing = screen.getByText('A01 · Needs evidence');
+    expect(failed.compareDocumentPosition(missing)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(missing.parentElement).toHaveTextContent(/Exclude only if/);
   });
 
   it('uses the catalog override and switches sprints independently of DORA', async () => {

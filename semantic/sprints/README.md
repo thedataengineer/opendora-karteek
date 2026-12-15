@@ -188,6 +188,29 @@ and must cover the check catalog exactly. The phase view is advisory.
 Set `entity_ref` to the canonical Backstage component reference and
 `recorded_at` to the observation time for [SKG queries](../SKG.md).
 
+### Work through a review
+
+The report lists open actions per framework, failures first, then missing or
+unverified checks. Each names the reviewer role, the evidence that would settle
+the check, its scope and the only condition that justifies an exclusion. Two
+examples from [review_guidance.json](../review_guidance.json):
+
+- **A03, dependencies.** The application security reviewer needs the lockfile
+  diff, the source of each new package and a decision on every open finding.
+- **AML.M0028, agent permissions.** The AI security reviewer needs the tool
+  allowlist per agent role and a test that an unlisted call is refused.
+
+**Verified decisions** counts checks whose pass, failure or exclusion has an
+independent record. It shows how much was reviewed. Alignment shows how much
+passed. Six verified passes, one verified failure, two missing checks and one
+verified exclusion give 8/10 verified decisions and 6/9 or 66.7% alignment.
+
+A scanner result is an input to a review. It earns no credit until an
+independent reviewer registers a decision on it. A project without AI features
+still needs a reviewer to confirm the five ATLAS exclusions. Until then they
+count as missing. Once all five are confirmed the group has no score. These are
+local review prompts and do not establish certification.
+
 ### Trusted evidence
 
 Use `--trusted-evidence /path/to/registry` with the sprint or SKG command.

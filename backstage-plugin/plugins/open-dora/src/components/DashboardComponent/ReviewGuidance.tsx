@@ -14,6 +14,8 @@ export const actionSchema = z.object({
   status: z.enum(['fail', 'missing']),
   role: z.string(),
   artifact: z.string(),
+  scope: z.string().optional(),
+  exclusion: z.string().optional(),
 });
 
 export const phaseSchema = z.object({
@@ -38,6 +40,9 @@ export const ReviewActions = ({
           {action.id} · {action.status === 'fail' ? 'Failed' : 'Needs evidence'}
         </strong>{' '}
         {action.role}: {action.artifact}
+        {action.status === 'missing' &&
+          action.exclusion &&
+          ` Exclude only if: ${action.exclusion}`}
       </Typography>
     ))}
   </>

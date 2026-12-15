@@ -103,5 +103,68 @@ class PhaseTest(ReviewCase):
                 validate_guidance(change(edit), CHECKS)
 
 
+
+class SecurityReviewTest(ReviewCase):
+    def setUp(self):
+        super().setUp()
+        web, atlas = list(CHECKS[WEB]), list(CHECKS[ATLAS])
+        self.reviews = {**{code: review("pass") for code in web[:6]}, web[6]: review("fail"),
+                        web[9]: review("na"), **{code: review("na") for code in atlas}}
+
+    def groups(self, path, **options):
+        result = self.run_report(path, "--json", **options)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)[0]
+
+    def test_alignment_and_coverage_are_separate(self):
+        path, _ = self.write(self.reviews, self.reviews)
+        web, atlas, lifecycle = self.groups(path)["alignment"]
+        self.assertEqual((web["score"], web["counts"]["pass"], web["applicable"]), (66.7, 6, 9))
+        self.assertEqual(web["verified_decisions"], 8)
+        self.assertEqual([(a["id"], a["status"]) for a in web["actions"]],
+                         [("A07", "fail"), ("A08", "missing"), ("A09", "missing")])
+        self.assertEqual((atlas["score"], atlas["applicable"], atlas["verified_decisions"]), (None, 0, 5))
+        self.assertEqual((lifecycle["score"], lifecycle["verified_decisions"]), (0, 0))
+        text = self.run_report(path).stdout
+        self.assertIn("8/10", text)
+        self.assertLess(text.index("| A07 | Failed"), text.index("| A08 | Missing"))
+
+    def test_failures_stay_visible_without_approval(self):
+        path, _ = self.write(self.reviews)
+        web, atlas, _ = self.groups(path)["alignment"]
+        self.assertEqual((web["score"], web["counts"]["fail"], web["verified_decisions"]), (0, 1, 0))
+        # A project without AI still needs a reviewed exclusion.
+        self.assertEqual((atlas["score"], atlas["counts"]["missing"]), (0, 5))
+        self.assertIn("no agent acts", atlas["actions"][-1]["exclusion"])
+
+    def test_approval_is_bound_to_one_sprint(self):
+        self.write(self.reviews, self.reviews)
+        other, _ = self.write(self.reviews, name="other.json", sprint="SS-13")
+        self.assertEqual(self.groups(other)["alignment"][0]["score"], 0)
+
+    def test_private_evidence_never_leaves_the_review(self):
+        path, digest = self.write(self.reviews, self.reviews)
+        output = self.root / "reports"
+        results = [self.run_report(path, "--backstage-dir", str(output)), self.run_report(path, "--json")]
+        published = (output / "demo.json").read_text()
+        reasonless = deepcopy(self.reviews)
+        del reasonless["A10"]["reason"]
+        results.append(self.run_report(self.write(reasonless, name="reasonless.json")[0]))
+        self.assertIn("A10 requires", results[-1].stderr)
+        (self.registry / digest).write_bytes(b"altered private artifact")
+        results.append(self.run_report(path))
+        self.assertIn("mismatch", results[-1].stderr)
+        self.assertTrue(all(result.returncode for result in results[-2:]))
+        for text in [published] + [r.stdout + r.stderr for r in results]:
+            for private in ("private-reviewer", "private/evidence", "private-reason", "altered private artifact", digest):
+                self.assertNotIn(private, text)
+
+    def test_security_outcomes_do_not_change_productivity(self):
+        fields = ("accepted_per_40h", "accepted", "pending", "rework_pct", "return_pct")
+        rows = [self.groups(self.write(reviews, reviews, name=f"{index}.json")[0])
+                for index, reviews in enumerate(({}, self.reviews, {"A01": review("fail")}))]
+        self.assertEqual(len({tuple(row[f] for f in fields) for row in rows}), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

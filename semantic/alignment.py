@@ -42,7 +42,7 @@ def tally(outcomes):
 def next_actions(outcomes):
     """List what a reviewer needs next, recorded failures first."""
     return [{"id": o["id"], "status": o["status"],
-             **{k: GUIDANCE["checks"][o["id"]][k] for k in ("role", "artifact")}}
+             **{k: GUIDANCE["checks"][o["id"]][k] for k in ("role", "artifact", "scope", "exclusion")}}
             for status in ("fail", "missing") for o in outcomes if o["status"] == status]
 
 
@@ -75,7 +75,9 @@ def alignment(reviews, verified=frozenset()):
                 if status != "fail" and code not in verified:
                     status = "missing"
             outcomes.append({"id": code, "description": description, "status": status})
-        group = {"name": name, **tally(outcomes), "checks": outcomes, "actions": next_actions(outcomes)}
+        group = {"name": name, **tally(outcomes), "checks": outcomes, "actions": next_actions(outcomes),
+                 # Passes, failures and exclusions all count once an independent record confirms them.
+                 "verified_decisions": len(verified & checks.keys())}
         if checks.keys() == PHASE_CHECKS:
             group["phases"] = [
                 {"name": phase, "check_ids": codes, **tally([o for o in outcomes if o["id"] in codes])}
@@ -90,8 +92,8 @@ def alignment_table(rows):
     yield ""
     yield "Passed / applicable checks. Missing or unverified evidence stays in the denominator."
     yield ""
-    yield "| Project | Sprint | Review | Alignment | Passed | Failed | Missing | N/A |"
-    yield "|---|---|---|---:|---:|---:|---:|---:|"
+    yield "| Project | Sprint | Review | Alignment | Passed | Failed | Missing | N/A | Verified decisions |"
+    yield "|---|---|---|---:|---:|---:|---:|---:|---:|"
     for row in rows:
         for group in row["alignment"]:
             score = "—" if group["score"] is None else f"{group['score']}%"
@@ -99,8 +101,21 @@ def alignment_table(rows):
             failed = ", ".join(c["id"] for c in group["checks"] if c["status"] == "fail")
             yield (f"| {row['project']} | {row['sprint']} | {group['name']} | {score} | "
                    f"{counts['pass']}/{group['applicable']} | {failed or '—'} | "
-                   f"{counts['missing']} | {counts['na']} |")
+                   f"{counts['missing']} | {counts['na']} | {group['verified_decisions']}/{len(group['checks'])} |")
     for row in rows:
+        yield ""
+        yield f"#### Review actions · {row['project']} / {row['sprint']}"
+        for group in row["alignment"]:
+            # The phase table below already lists what the lifecycle checks need.
+            if group["actions"] and "phases" not in group:
+                yield ""
+                yield f"{group['name']}"
+                yield ""
+                yield "| Check | Status | Reviewer | Evidence needed | Exclude only if |"
+                yield "|---|---|---|---|---|"
+                for action in group["actions"]:
+                    yield (f"| {action['id']} | {'Failed' if action['status'] == 'fail' else 'Missing'} | "
+                           f"{action['role']} | {action['artifact']} | {action['exclusion']} |")
         yield ""
         yield f"#### AI-DLC phases · {row['project']} / {row['sprint']}"
         yield ""

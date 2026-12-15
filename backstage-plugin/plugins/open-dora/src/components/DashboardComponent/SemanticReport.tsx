@@ -6,7 +6,12 @@ import { useAsyncRetry } from 'react-use';
 import { z } from 'zod';
 import { DeliveryExplorer, deliverySchema } from './DeliveryExplorer';
 import { DeliveryFollowUp, followUpSchema } from './DeliveryFollowUp';
-import { LifecyclePhases, actionSchema, phaseSchema } from './ReviewGuidance';
+import {
+  LifecyclePhases,
+  ReviewActions,
+  actionSchema,
+  phaseSchema,
+} from './ReviewGuidance';
 
 const count = z.number().int().nonnegative();
 const percent = z.number().min(0).max(100).nullable();
@@ -41,6 +46,7 @@ const reportSchema = z.object({
             name: z.string(),
             actions: z.array(actionSchema).default([]),
             phases: z.array(phaseSchema).optional(),
+            verified_decisions: count.optional(),
             score: percent,
             applicable: count,
             counts: z.object({
@@ -136,11 +142,26 @@ const SprintResults = ({
                 {group.counts.fail} failed · {group.counts.missing} missing ·{' '}
                 {group.counts.na} excluded
               </Typography>
-              {group.name.startsWith('AI-DLC') && (
+              {group.verified_decisions !== undefined && (
+                <Typography variant="body2" color="textSecondary">
+                  {group.verified_decisions}/{group.checks.length} decisions
+                  independently verified
+                </Typography>
+              )}
+              {group.name.startsWith('AI-DLC') ? (
                 <LifecyclePhases
                   phases={group.phases}
                   actions={group.actions}
                 />
+              ) : (
+                group.actions.length > 0 && (
+                  <details>
+                    <summary style={{ cursor: 'pointer' }}>
+                      Review actions ({group.actions.length})
+                    </summary>
+                    <ReviewActions actions={group.actions} />
+                  </details>
+                )
               )}
               <details>
                 <summary style={{ cursor: 'pointer' }}>Review checks</summary>
