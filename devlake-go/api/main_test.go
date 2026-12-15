@@ -100,18 +100,18 @@ func Test_benchmarkHandler(t *testing.T) {
 			name:             "should throw 400 response when not specifying metric type",
 			req:              httptest.NewRequest(http.MethodGet, "/dora/api/benchmark?", nil),
 			expectStatusCode: 400,
-			expectBody:       "type should be provided as one of the following: df, mltc\n",
+			expectBody:       "type should be provided as one of the following: df, mltc, cfr, mttr\n",
 		},
 		{
 			name:             "should return data response when specifying df",
-			req:              httptest.NewRequest(http.MethodGet, "/dora/api/metric?type=df", nil),
-			expectBody:       `{"key":""}` + "\n",
+			req:              httptest.NewRequest(http.MethodGet, "/dora/api/benchmark?type=df", nil),
+			expectBody:       `{"key":"","value":""}` + "\n",
 			expectStatusCode: 200,
 		},
 		{
 			name:             "should return data response when specifying mltc",
-			req:              httptest.NewRequest(http.MethodGet, "/dora/api/metric?type=mltc", nil),
-			expectBody:       `{"key":""}` + "\n",
+			req:              httptest.NewRequest(http.MethodGet, "/dora/api/benchmark?type=mltc", nil),
+			expectBody:       `{"key":"","value":""}` + "\n",
 			expectStatusCode: 200,
 		},
 	}
@@ -145,7 +145,7 @@ func Test_metricDatabaseError(t *testing.T) {
 		},
 	}
 
-	metricHandler(errorClient)(w, httptest.NewRequest(http.MethodGet, "/dora/api/metric?type=df_count", nil))
+	metricHandler(errorClient)(w, httptest.NewRequest(http.MethodGet, "/dora/api/benchmark?type=df_count", nil))
 
 	res := w.Result()
 	defer res.Body.Close()
@@ -182,5 +182,19 @@ func Test_benchmarkDatabaseError(t *testing.T) {
 	}
 	if res.StatusCode != 500 {
 		t.Errorf("expected '500' got '%v'", res.StatusCode)
+	}
+}
+
+func TestRecoveryAndFailureBenchmarks(t *testing.T) {
+	client := sql_client.MockClient{MockBenchmarkDataMap: map[string]sql_client.MockBenchmarkDataReturn{
+		sql_queries.BenchmarkCfrSql:  {Data: "low"},
+		sql_queries.BenchmarkMttrSql: {Data: "high"},
+	}}
+	for metric, key := range map[string]string{"cfr": "low", "mttr": "high"} {
+		w := httptest.NewRecorder()
+		benchmarkHandler(client)(w, httptest.NewRequest(http.MethodGet, "/dora/api/benchmark?type="+metric, nil))
+		if w.Code != 200 || w.Body.String() != fmt.Sprintf("{\"key\":%q,\"value\":\"\"}\n", key) {
+			t.Errorf("%s unexpected response %d %s", metric, w.Code, w.Body.String())
+		}
 	}
 }

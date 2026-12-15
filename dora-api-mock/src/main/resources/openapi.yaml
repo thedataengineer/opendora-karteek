@@ -182,10 +182,10 @@ paths:
 
         | Metric Type | Description                   | Benchmark keys                                 |
         | ----------- | ------------------------------| ---------------------------------------------- |
-        | `df`        | Deployment frequency.         | on-demand, week-month, month-6month, lt-6month |
-        | `mltc`      | Median lead time for changes. | lt-1hour, lt-1week, week-6month, mt-6month     |
-        | `cfr`       | Change Failure Rate.          | lt-15p, 15-25p, 25-30p, mt-30p                 |       
-        | `mttr`      | Mean Time to Recovery         | lt-1hour, lt-1day, day-week, mt-6month         |
+        | `df`        | Deployment days per week or month | week-elite, week-high, month-medium, month-low, na-deployments |
+        | `mltc`      | Median change lead time in hours | elite, high, medium, low, na-deployments-pullrequests |
+        | `cfr`       | Change failure percentage | elite, high, medium, low, na-deployments |
+        | `mttr`      | Mean recovery time in hours | elite, high, medium, low, na-incidents |
 
       operationId: benchmarkByMetric
       parameters:
@@ -297,9 +297,12 @@ components:
       properties:
         key:
           title: The key to identify the benchmark text
-          description: month-6month would correspond to the text "Between once per month and once every 6 months" for example.
           type: string
-          example: month-6month
+          example: week-high
+        value:
+          type: string
+          description: Numeric display value or an empty string when unavailable.
+          example: "2.0"
 
     ErrorResponse:
       required:

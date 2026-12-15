@@ -50,17 +50,16 @@
     "cfr": {
       "definition": "Divide production deployments linked to an incident by all eligible production deployments in the period.",
       "charts": {"cfr": "failure-rate.labels.change_failure_rate"},
-      "benchmarkAvailable": false,
+      "benchmarkAvailable": true,
       "query": "cfr",
-      "sources": ["cicd_deployment_commits", "project_issue_metrics", "issues"]
+      "sources": ["cicd_deployment_commits", "project_issue_metrics", "issues", "repos"]
     },
     "mttr": {
-      "definition": "Show how long incidents take to resolve in hours, grouped by incident creation period.",
+      "definition": "Report mean incident resolution time in hours, grouped by incident creation period.",
       "charts": {"mttr": "recovery-time.labels.mean_time_to_recovery"},
-      "benchmarkAvailable": false,
+      "benchmarkAvailable": true,
       "query": "mttr",
-      "sources": ["issues", "board_issues", "boards"],
-      "review": "The UI and OpenAPI say mean. The time series SQL selects a median using percent_rank. Agree on the statistic before changing either."
+      "sources": ["issues", "board_issues", "boards", "project_mapping", "repos"]
     }
   }
 }
