@@ -83,6 +83,8 @@ def write_backstage(directory, rows, deliveries=None):
         anchor, sprint = add_sprint(graph, row, now)
         view = graph.query("failed_checks", anchor, as_of=now, sprint_id=sprint)
         summary = {k: row[k] for k in fields}
+        if "follow_up" in row:
+            summary["follow_up"] = row["follow_up"]
         summary["context"] = {
             "anchor": anchor, "view": view["ecl"], "version": view["version"],
             "recorded_at": row["recorded_at"],

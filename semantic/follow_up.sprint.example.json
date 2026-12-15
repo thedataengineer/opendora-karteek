@@ -1,0 +1,68 @@
+{
+  "project": "demo",
+  "entity_ref": "component:default/demo",
+  "recorded_at": "2026-07-19T18:00:00Z",
+  "sprint": "SS-20",
+  "start": "2026-06-29T09:00:00Z",
+  "end": "2026-07-01T09:00:00Z",
+  "person_hours": 40,
+  "rework_hours": 4,
+  "items": [
+    {
+      "id": "REQ-1",
+      "selected": "2026-06-29T10:00:00Z",
+      "spec": "docs/REQ-1.md",
+      "impact_report": "reports/REQ-1.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-30T10:00:00Z",
+      "accepted": "2026-07-01T10:00:00Z"
+    },
+    {
+      "id": "REQ-2",
+      "selected": "2026-06-29T10:00:00Z",
+      "spec": "docs/REQ-2.md",
+      "impact_report": "reports/REQ-2.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-30T10:00:00Z",
+      "accepted": "2026-07-01T10:00:00Z"
+    },
+    {
+      "id": "REQ-3",
+      "selected": "2026-06-29T10:00:00Z",
+      "spec": "docs/REQ-3.md",
+      "impact_report": "reports/REQ-3.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-30T10:00:00Z",
+      "accepted": "2026-07-01T10:00:00Z"
+    },
+    {
+      "id": "REQ-4",
+      "selected": "2026-06-29T10:00:00Z",
+      "spec": "docs/REQ-4.md",
+      "impact_report": "reports/REQ-4.md",
+      "approvals": {
+        "functional": "PO",
+        "design": "UX",
+        "architecture": "Architect",
+        "code": "Lead"
+      },
+      "handoff": "2026-06-30T10:00:00Z",
+      "accepted": "2026-07-19T10:00:00Z"
+    }
+  ]
+}

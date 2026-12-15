@@ -49,6 +49,39 @@ periods. Investigate rising return rates or rework alongside any increase.
 This measures specification output per human hour. It cannot establish
 individual performance, shipped customer value or savings on its own.
 
+## Follow accepted requests into production
+
+A sprint and a release on the same component do not show that a particular
+request shipped. Supply a private, reviewed mapping with `--releases`. The
+[synthetic mapping](../follow_up.example.json) and [its sprint](../follow_up.sprint.example.json)
+show every field.
+
+```sh
+python3 semantic/spec_sprint.py semantic/follow_up.sprint.example.json \
+  --releases semantic/follow_up.example.json --as-of 2026-07-20T00:00:00Z
+```
+
+Each link joins one sprint attempt and request to a spec ID and a release
+trace. It carries a tracker citation, an observation time and the deployment's
+environment, status, finish time and source. Only `production` with `success`
+qualifies. The [delivery feed](../delivery.example.json) records neither
+environment nor result, so it cannot replace this evidence. When both are
+given to `skg.py publish`, a shared trace must agree on spec and deployment.
+
+| Result | Rule |
+| --- | --- |
+| Confirmed | First qualifying deployment from acceptance through the end of the window, both inclusive |
+| Missed | No such deployment, and an `observations` entry shows the record was complete through the window end. `late` counts misses that shipped afterwards |
+| Unknown | No such deployment and no complete observation, even if a late release is known |
+| Immature | The window has not ended by the cutoff. Excluded from eligible requests |
+
+**Confirmed share = confirmed ÷ (confirmed + missed + unknown).** It is a lower
+bound while anything is unknown, and blank with no eligible requests. The
+median covers confirmed requests only. The window defaults to 14 days, set it
+with `--follow-up-days`. Facts learned after the cutoff are ignored, a return
+cancels the attempt, and conflicting traces stop the report. Reports publish
+the counts and never the mapping.
+
 ## Run a report
 
 From the repository root, try the synthetic example first.

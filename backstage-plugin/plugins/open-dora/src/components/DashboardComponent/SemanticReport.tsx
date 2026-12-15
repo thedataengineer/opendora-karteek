@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { useAsyncRetry } from 'react-use';
 import { z } from 'zod';
 import { DeliveryExplorer, deliverySchema } from './DeliveryExplorer';
+import { DeliveryFollowUp, followUpSchema } from './DeliveryFollowUp';
 
 const count = z.number().int().nonnegative();
 const percent = z.number().min(0).max(100).nullable();
@@ -32,6 +33,7 @@ const reportSchema = z.object({
       ready: count,
       selected: count,
       returned: count,
+      follow_up: followUpSchema.optional(),
       alignment: z
         .array(
           z.object({
@@ -114,6 +116,7 @@ const SprintResults = ({
         {row.context.anchor} ·{' '}
         {row.context.recorded_at ?? 'Snapshot time unrecorded'}
       </Typography>
+      {row.follow_up && <DeliveryFollowUp data={row.follow_up} />}
       <Grid container spacing={2} key={row.sprint}>
         {row.alignment.map(group => (
           <Grid item xs={12} md={4} key={group.name}>

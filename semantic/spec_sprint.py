@@ -12,10 +12,12 @@ if __package__:
     from .evidence import unique_fields, verified_checks
     from .ecl import instant as timestamp
     from .alignment import alignment, alignment_table, write_backstage
+    from . import follow_up
 else:
     from evidence import unique_fields, verified_checks
     from ecl import instant as timestamp
     from alignment import alignment, alignment_table, write_backstage
+    import follow_up
 
 LAYERS = ("functional", "design", "architecture", "code")
 SPRINTS = Path(__file__).with_name("sprints")
@@ -66,7 +68,7 @@ def measure(sprint, *, verified=frozenset(), as_of=None):
     if rework is not None:
         require(hours is not None and type(rework) in (int, float) and 0 <= rework <= hours,
                 "rework_hours must be part of person_hours")
-    accepted, pending = [], []
+    accepted, pending = {}, []
     seen, gaps, durations, returns = set(), {}, [], []
     analyzed = 0
     for item in items:
@@ -111,7 +113,7 @@ def measure(sprint, *, verified=frozenset(), as_of=None):
                     f"{key} return must follow handoff and any acceptance")
             returns.append(key)
         elif approval:
-            accepted.append(key)
+            accepted[key] = approval.isoformat()
         else:
             pending.append(key)
 
@@ -122,7 +124,8 @@ def measure(sprint, *, verified=frozenset(), as_of=None):
         "alignment": alignment(sprint.get("reviews", {}), verified),
         "person_hours": hours, "rework_hours": rework,
         "rework_pct": percent(rework, hours) if rework is not None else None,
-        "accepted": len(accepted), "accepted_ids": accepted,
+        "accepted": len(accepted), "accepted_ids": list(accepted), "accepted_at": accepted,
+        "selected_ids": [i["id"] for i in items],
         "pending": len(pending), "pending_ids": pending,
         "accepted_per_40h": productivity(len(accepted), hours, pending) if entity else None,
         "selected": total, "analyzed": analyzed, "impact_coverage_pct": percent(analyzed, total),
@@ -213,6 +216,7 @@ def markdown(rows):
             if row[field]:
                 yield f"{prefix} {label} — {', '.join(row[field])}"
 
+    yield from follow_up.table(rows)
     yield from alignment_table(rows)
 
 
@@ -222,12 +226,25 @@ def main():
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--backstage-dir", type=Path, help="Write one aggregate report per project")
     parser.add_argument("--trusted-evidence", type=Path, help="Independent review registry outside the checkout")
+    parser.add_argument("--releases", type=Path, action="append", default=[],
+                        help="Private request-to-release mapping, one per component")
+    parser.add_argument("--follow-up-days", type=int, default=14)
+    parser.add_argument("--as-of", help="Reporting cutoff, defaults to now")
     args = parser.parse_args()
+    if args.backstage_dir and args.as_of:
+        parser.error("--backstage-dir only supports current reports")
     try:
-        rows = reports(args.files or sorted(SPRINTS.glob("*.json")), trusted_evidence=args.trusted_evidence)
+        now = datetime.now(timezone.utc)
+        cutoff = timestamp(args.as_of) if args.as_of else now
+        require(cutoff <= now, "as-of cannot be in the future")
+        rows = reports(args.files or sorted(SPRINTS.glob("*.json")),
+                       trusted_evidence=args.trusted_evidence, as_of=cutoff)
+        if args.releases:
+            follow_up.attach(rows, [follow_up.load(path) for path in args.releases],
+                             cutoff=cutoff, days=args.follow_up_days)
         if args.backstage_dir:
             write_backstage(args.backstage_dir, rows)
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, KeyError, TypeError, OverflowError) as error:
         sys.exit(str(error))
     print(json.dumps(rows, indent=2) if args.json else "\n".join(markdown(rows)))
 

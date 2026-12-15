@@ -160,6 +160,63 @@ describe('Semantic Engineering', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
   });
 
+  it('shows production follow-up apart from productivity', async () => {
+    const followUp = {
+      window_days: 14,
+      cutoff: '2026-07-20T00:00:00+00:00',
+      eligible: 3,
+      delivered: 1,
+      missed: 1,
+      late: 1,
+      unknown: 1,
+      immature: 1,
+      confirmed_pct: 33.3,
+      lower_bound: true,
+      median_hours: 48,
+      sample: 1,
+    };
+    const empty = {
+      ...followUp,
+      eligible: 0,
+      delivered: 0,
+      missed: 0,
+      late: 0,
+      unknown: 0,
+      confirmed_pct: null,
+      lower_bound: false,
+      median_hours: null,
+      sample: 0,
+    };
+    server.use(
+      rest.get(endpoint, (_, res, ctx) =>
+        res(
+          ctx.json({
+            ...report,
+            sprints: [
+              { ...sprint, follow_up: followUp },
+              { ...sprint, sprint: 'SS-1', follow_up: empty },
+              { ...sprint, sprint: 'SS-0' },
+            ],
+          }),
+        ),
+      ),
+    );
+    await renderComponentWithApis(<SemanticReport />, config);
+    expect(
+      await screen.findByText('At least 33.3% · 1/3 confirmed in production'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/1 missed \(1 delivered late\) · 1 unknown/),
+    ).toHaveTextContent('Median 48 hours to first deployment (n = 1)');
+    const select = screen.getByRole('combobox', { name: 'Spec Sprint' });
+    fireEvent.change(select, { target: { value: '1' } });
+    expect(
+      screen.getByText(/No accepted request has a complete/),
+    ).toBeInTheDocument();
+    fireEvent.change(select, { target: { value: '2' } });
+    expect(screen.queryByText(/Production follow-up/)).not.toBeInTheDocument();
+  });
+
   it('rejects malformed reports', async () => {
     server.use(
       rest.get(endpoint, (_, res, ctx) => res(ctx.json({ version: 2 }))),

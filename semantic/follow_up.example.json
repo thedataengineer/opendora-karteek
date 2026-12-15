@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "entity_ref": "component:default/demo",
+  "project": "demo",
+  "links": [
+    {
+      "sprint": "SS-20",
+      "request": "REQ-1",
+      "spec": "spec:synthetic-1",
+      "trace": "synthetic-1",
+      "citation": "tracker/1",
+      "observed_at": "2026-07-18T00:00:00Z",
+      "deployment": {
+        "id": "deployment:synthetic-1",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-07-03T10:00:00Z",
+        "citation": "pipeline/1",
+        "known_at": "2026-07-03T10:05:00Z"
+      }
+    },
+    {
+      "sprint": "SS-20",
+      "request": "REQ-2",
+      "spec": "spec:synthetic-2",
+      "trace": "synthetic-2",
+      "citation": "tracker/2",
+      "observed_at": "2026-07-18T00:00:00Z",
+      "deployment": {
+        "id": "deployment:synthetic-2",
+        "environment": "production",
+        "status": "success",
+        "finished_at": "2026-07-17T10:00:00Z",
+        "citation": "pipeline/2",
+        "known_at": "2026-07-17T10:05:00Z"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "sprint": "SS-20",
+      "request": "REQ-2",
+      "complete_through": "2026-07-18T00:00:00Z",
+      "citation": "pipeline/history",
+      "observed_at": "2026-07-18T00:00:00Z"
+    }
+  ]
+}

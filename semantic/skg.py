@@ -8,12 +8,13 @@ from time import perf_counter
 from pathlib import Path
 
 if __package__:
-    from . import graph, spec_sprint, delivery
+    from . import graph, spec_sprint, delivery, follow_up
     from .ecl import Graph, add_sprint, CATALOG
 else:
     import graph
     import spec_sprint
     import delivery
+    import follow_up
     from ecl import Graph, add_sprint, CATALOG
 
 
@@ -75,7 +76,12 @@ def main():
     parser.add_argument("--crosswalk", type=Path, help="JSON array of typed, reviewed edges")
     parser.add_argument("--trusted-evidence", type=Path)
     parser.add_argument("--snapshot", type=Path, action="append")
+    parser.add_argument("--releases", type=Path, action="append", default=[],
+                        help="Request-to-release mappings for publish")
+    parser.add_argument("--follow-up-days", type=int, default=14)
     args = parser.parse_args()
+    if args.releases and args.command != "publish":
+        parser.error("--releases applies to publish")
     if not 1 <= args.samples <= 100 or (args.samples != 1 and args.command != "query"):
         parser.error("--samples must be between 1 and 100 for query")
     if args.command == "export" and (args.as_of or args.require_fresh):
@@ -101,6 +107,9 @@ def main():
             feed = delivery.fetch(args.component) if args.live else json.loads(
                 args.feed.read_text(encoding="utf-8"), object_pairs_hook=spec_sprint.unique_fields)
             delivery.add_deliveries(result, feed, now)
+            if args.releases:
+                follow_up.attach(rows, [follow_up.load(path) for path in args.releases],
+                                 cutoff=spec_sprint.timestamp(now), days=args.follow_up_days, feed=feed)
         if args.crosswalk:
             facts = json.loads(args.crosswalk.read_text(encoding="utf-8"),
                                object_pairs_hook=spec_sprint.unique_fields)
