@@ -10,6 +10,24 @@
     "benchmark": "/dora/api/benchmark",
     "aggregations": ["weekly", "monthly", "quarterly"]
   },
+  "processes": {
+    "spec_sprint": {
+      "definition": "Measure specs accepted by implementation per 40 team person-hours, including rework. Require a specification, impact report and four approvals before handoff. Returns revoke credit and pending decisions block the rate.",
+      "owner": "Product Owner",
+      "owners": {
+        "functional": "Product Owner",
+        "design": "UX designer",
+        "architecture": "Architect",
+        "code": "Engineering representative"
+      },
+      "files": {
+        "functional": ["semantic/sprints/README.md", "semantic/metrics.json"],
+        "design": ["semantic/spec_sprint.py"],
+        "architecture": ["semantic/spec_sprint.example.json", ".github/workflows/semantic.yaml"],
+        "code": ["semantic/spec_sprint.py", "semantic/test_spec_sprint.py"]
+      }
+    }
+  },
   "metrics": {
     "df": {
       "definition": "Count successful production deployments per period and show the running average of those counts.",

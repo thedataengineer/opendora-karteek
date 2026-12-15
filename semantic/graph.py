@@ -140,6 +140,15 @@ def validate(model, graph):
         if not benchmark or not re.search(rf'"{key}":\s*sql_queries\.{benchmark}\b',
                                           read(f"{API}/service/benchmark_service.go")):
             errors.append(f"Missing benchmark binding for {key}")
+    for key, process in model["processes"].items():
+        compare(f"{key} layers", process["files"], model["owners"])
+        compare(f"{key} reviewers", process["owners"], model["owners"])
+        if not process["owner"].strip() or not process["definition"].strip():
+            errors.append(f"{key} needs a definition and owner")
+        for paths in process["files"].values():
+            for path in paths:
+                if not (ROOT / path).is_file():
+                    errors.append(f"{key} missing {path}")
     return errors
 
 
@@ -158,6 +167,10 @@ def main():
     args = parser.parse_args()
     model = json.loads(read(MODEL))
     graph = build(model)
+    processes = model["processes"]
+    processes["spec_sprint"]["files"]["functional"].extend(
+        str(path.relative_to(ROOT)) for path in sorted((ROOT / "semantic/sprints").glob("*.json"))
+    )
     if args.action == "check":
         errors = validate(model, graph)
         show_review_notes(graph)
@@ -165,7 +178,7 @@ def main():
             sys.exit("\n".join(errors))
         print(f"Checked {len(graph)} metrics.")
     elif args.action == "impact":
-        selected = impact(graph, set(args.targets))
+        selected = impact({**graph, **processes}, set(args.targets))
         if not selected:
             parser.error("No mapped metric found for the supplied targets")
         show_review_notes(selected)
