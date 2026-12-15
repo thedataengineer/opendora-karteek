@@ -1,10 +1,19 @@
 {
   "project": "demo",
+  "entity_ref": "component:default/demo",
+  "recorded_at": "2026-06-08T00:00:00Z",
   "sprint": "SS-12",
   "start": "2026-06-01T09:00:00Z",
   "end": "2026-06-03T09:00:00Z",
   "person_hours": 20,
   "rework_hours": 4,
+  "reviews": {
+    "A01": {"status": "pass", "reviewer": "demo-reviewer", "evidence": "demo/access-tests"},
+    "A03": {"status": "fail", "reviewer": "demo-reviewer", "evidence": "demo/dependencies"},
+    "AML.M0028": {"status": "pass", "reviewer": "demo-reviewer", "evidence": "demo/tool-review"},
+    "AML.M0005": {"status": "na", "reviewer": "demo-reviewer", "evidence": "demo/design", "reason": "No stored models or datasets in scope"},
+    "INC-1": {"status": "pass", "reviewer": "demo-owner", "evidence": "demo/approved-specs"}
+  },
   "items": [
     {
       "id": "CR-1",
