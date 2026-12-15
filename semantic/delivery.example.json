@@ -1,0 +1,38 @@
+[
+  {
+    "entity_ref": "component:default/demo",
+    "github": "example/demo",
+    "devlake": "demo-platform",
+    "skg": "service:demo",
+    "refreshed_at": "2026-06-12T09:10:00Z",
+    "trace": "change-42",
+    "owner": "Demo release team",
+    "citation": "release/42",
+    "confidence": 1,
+    "valid_from": "2026-06-09T09:00:00Z",
+    "known_at": "2026-06-09T09:03:00Z",
+    "release": ["outcome:find-products", "spec:search", "page:catalog", "service:demo", "module:demo:catalog", "deployment:42"],
+    "consequence": {
+      "incident": "incident:42",
+      "impact": "impact:search-unavailable",
+      "citation": "review/42",
+      "valid_from": "2026-06-10T08:00:00Z",
+      "known_at": "2026-06-10T10:00:00Z"
+    }
+  },
+  {
+    "entity_ref": "component:default/demo",
+    "github": "example/demo",
+    "devlake": "demo-platform",
+    "skg": "service:demo",
+    "refreshed_at": "2026-06-12T09:10:00Z",
+    "trace": "change-43",
+    "owner": "Demo release team",
+    "citation": "release/43",
+    "confidence": 1,
+    "valid_from": "2026-06-12T09:00:00Z",
+    "known_at": "2026-06-12T09:05:00Z",
+    "release": ["outcome:compare-products", "spec:compare", "page:catalog", "service:demo", "module:demo:catalog", "deployment:43"],
+    "consequence": null
+  }
+]
