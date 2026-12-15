@@ -5,6 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from alignment import CHECKS
+from ecl import Graph
+from skg import project_graph
 from spec_sprint import measure, reports
 
 EXAMPLE = Path(__file__).with_name("spec_sprint.example.json")
@@ -78,3 +80,16 @@ class IntegrityTests(unittest.TestCase):
         (self.root / digest).write_bytes(b"substitution")
         with self.assertRaisesRegex(ValueError, "digest mismatch"):
             reports([EXAMPLE], trusted_evidence=self.root)
+
+    def test_historical_replay_does_not_retimestamp_source_edges(self):
+        at = "2026-06-10T00:00:00Z"
+        original = project_graph(reports([EXAMPLE]), at)
+        archive = json.loads(json.dumps(original.export()))
+        restored = Graph.restore(archive)
+        query = ("metric_lineage", "opendora:metric:mltc")
+        self.assertEqual(original.query(*query, as_of=at)["results"], restored.query(*query, as_of=at)["results"])
+        self.assertEqual(len(restored.query(*query, as_of=at)["results"]), 3)
+        self.assertFalse(restored.query(*query, as_of="2026-06-09T23:59:59Z")["results"])
+        archive["catalog"]["spec_review"]["version"] = 999
+        with self.assertRaisesRegex(ValueError, "original ECL"):
+            Graph.restore(archive)

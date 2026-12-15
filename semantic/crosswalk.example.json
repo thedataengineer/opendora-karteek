@@ -1,0 +1,26 @@
+[
+  {
+    "source": ["Alert", "alert:demo:42"], "relation": "AFFECTS",
+    "target": ["Service", "component:default/demo"],
+    "citation": "demo/alerts/42", "owner": "Operations", "confidence": 1,
+    "valid_from": "2026-06-10T08:00:00Z", "known_at": "2026-06-10T08:00:00Z"
+  },
+  {
+    "source": ["Service", "component:default/demo"], "relation": "IMPLEMENTED_BY",
+    "target": ["Module", "module:demo:catalog"],
+    "citation": "demo/catalog.yaml", "owner": "Architect", "confidence": 1,
+    "valid_from": "2026-06-01T08:00:00Z", "known_at": "2026-06-01T08:00:00Z"
+  },
+  {
+    "source": ["Module", "module:demo:catalog"], "relation": "SUPPORTS",
+    "target": ["Scenario", "scenario:demo:search"],
+    "citation": "demo/tests/search", "owner": "Engineering", "confidence": 1,
+    "valid_from": "2026-06-01T08:00:00Z", "known_at": "2026-06-01T08:00:00Z"
+  },
+  {
+    "source": ["Scenario", "scenario:demo:search"], "relation": "USED_BY",
+    "target": ["Persona", "persona:demo:buyer"],
+    "citation": "demo/journeys/buyer", "owner": "Product Owner", "confidence": 1,
+    "valid_from": "2026-06-01T08:00:00Z", "known_at": "2026-06-01T08:00:00Z"
+  }
+]
